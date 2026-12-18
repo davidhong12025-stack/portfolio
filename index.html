@@ -4,143 +4,614 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ardiansyah Putra — AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --border: #e2e8f0;
+      --shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
     }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
-    header { padding: 80px 0 60px; border-bottom: 1px solid #334155; }
-    h1 { font-size: 2.6rem; letter-spacing: -0.02em; }
-    .role { color: var(--accent); font-size: 1.2rem; margin-top: 8px; }
-    .tagline { color: var(--muted); margin-top: 16px; max-width: 640px; }
-    .contact-links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 16px; }
-    .contact-links a { color: var(--accent); text-decoration: none; font-size: 0.95rem; }
-    .contact-links a:hover { text-decoration: underline; }
-    section { padding: 56px 0; border-bottom: 1px solid #334155; }
-    h2 { font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 24px; }
-    .card { background: var(--card); border-radius: 12px; padding: 24px; margin-bottom: 16px; }
-    .card h3 { font-size: 1.1rem; margin-bottom: 4px; }
-    .card .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
-    .card ul { padding-left: 20px; }
-    .card li { margin-bottom: 6px; }
-    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .skill-group h4 { color: var(--accent); font-size: 0.95rem; margin-bottom: 8px; }
-    .skill-group p { color: var(--muted); font-size: 0.9rem; }
-    footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
-    @media (max-width: 600px) { h1 { font-size: 2rem; } }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 96px 24px 72px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero h1 .highlight { color: var(--accent); }
+    .hero-role {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section-heading {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 36px;
+    }
+
+    .about-text {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      border-left: 2px solid var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: 36px;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -41px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--accent);
+    }
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .timeline-role {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .timeline-company {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .timeline-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .timeline-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .timeline-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.12);
+    }
+    .project-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    .project-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .project-title:hover { color: var(--accent); }
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .project-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .project-link:hover { text-decoration: underline; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .skill-card h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .edu-main h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .edu-main .edu-school {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .edu-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .edu-list {
+      margin-top: 16px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.93rem;
+      width: 100%;
+    }
+    .edu-list li { margin-bottom: 6px; }
+
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 0.82rem; }
+      .hero { padding: 56px 24px 48px; }
+      .section { padding: 48px 24px; }
+      .edu-card { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Ardiansyah Putra</h1>
-      <div class="role">AI Engineer</div>
-      <p class="tagline">
-        Building conversational AI and NLP solutions for Indonesian-language applications —
-        from chatbot engines to enterprise onboarding agents.
-      </p>
-      <div class="contact-links">
-        <a href="mailto:davidhong12025@gmail.com">davidhong12025@gmail.com</a>
-        <a href="tel:+6285659250324">+62 856 592 50324</a>
-        <a href="https://github.com/davidhong12025-stack" target="_blank">GitHub</a>
-      </div>
-    </header>
 
-    <section>
-      <h2>About</h2>
-      <p>
-        AI Engineer with hands-on experience building conversational AI and NLP solutions
-        for Indonesian-language applications. Skilled in developing chatbot engines,
-        designing dialogue flows, and deploying AI agents for enterprise onboarding.
-        Experienced in delivering practical AI solutions across startup environments.
-      </p>
-    </section>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">AP<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+      </ul>
+    </div>
+  </nav>
 
-    <section>
-      <h2>Experience</h2>
-      <div class="card">
-        <h3>AI Engineer — Kulu</h3>
-        <div class="meta">January 2025 – October 2026 · Indonesia</div>
-        <ul>
+  <header class="hero">
+    <div class="hero-badge">Open to opportunities</div>
+    <h1>Ardiansyah <span class="highlight">Putra</span></h1>
+    <p class="hero-role">
+      AI Engineer building conversational AI and NLP solutions for Indonesian-language applications —
+      from chatbot engines to enterprise onboarding agents.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:davidhong12025@gmail.com" class="btn btn-primary">Contact Me</a>
+      <a href="https://github.com/davidhong12025-stack" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+      <a href="tel:+6285659250324" class="btn btn-outline">+62 856 592 50324</a>
+    </div>
+  </header>
+
+  <section id="about" class="section">
+    <div class="section-title">About</div>
+    <h2 class="section-heading">Practical AI for Indonesian users</h2>
+    <p class="about-text">
+      AI Engineer with hands-on experience building conversational AI and NLP solutions
+      for Indonesian-language applications. Skilled in developing chatbot engines,
+      designing dialogue flows, and deploying AI agents for enterprise onboarding.
+      Experienced in delivering practical AI solutions across startup environments.
+    </p>
+  </section>
+
+  <section id="experience" class="section">
+    <div class="section-title">Experience</div>
+    <h2 class="section-heading">Where I've worked</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">January 2025 — October 2026</div>
+        <div class="timeline-role">AI Engineer</div>
+        <div class="timeline-company">Kulu · Indonesia</div>
+        <ul class="timeline-list">
           <li>Built enterprise onboarding conversational processes using AI voice and chat agents.</li>
           <li>Designed and implemented dialogue flows to automate user onboarding for SaaS clients.</li>
           <li>Worked on screen-aware AI agent capabilities to enhance interactive onboarding experiences.</li>
         </ul>
       </div>
-      <div class="card">
-        <h3>AI Engineer — Kata.ai</h3>
-        <div class="meta">February 2024 – November 2024 · Indonesia</div>
-        <ul>
+      <div class="timeline-item">
+        <div class="timeline-date">February 2024 — November 2024</div>
+        <div class="timeline-role">AI Engineer</div>
+        <div class="timeline-company">Kata.ai · Indonesia</div>
+        <ul class="timeline-list">
           <li>Developed an Indonesian-language chatbot engine, improving natural language understanding for local conversational contexts.</li>
           <li>Built and optimized NLP pipelines to support intent recognition and response generation in Bahasa Indonesia.</li>
           <li>Collaborated with product and engineering teams to integrate the chatbot engine into client-facing platforms.</li>
         </ul>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section>
-      <h2>Projects</h2>
-      <div class="card">
-        <h3>Indonesian RAG Document Q&amp;A</h3>
-        <div class="meta">Python · LangChain · ChromaDB · FastAPI</div>
-        <p>Retrieval-augmented question answering over Indonesian-language documents with citation-backed responses.</p>
-      </div>
-      <div class="card">
-        <h3>Indonesian Conversational Agent</h3>
-        <div class="meta">Python · LangChain · Function Calling</div>
-        <p>Multi-turn dialogue agent with tool calling, handling Indonesian and local-language mixed input.</p>
-      </div>
-      <div class="card">
-        <h3>Indonesian LLM Fine-tuning Demo</h3>
-        <div class="meta">PyTorch · Hugging Face · LoRA · Streamlit</div>
-        <p>Domain-adapted Indonesian LLM with a web demo UI for customer-service style conversations.</p>
-      </div>
-    </section>
+  <section id="projects" class="section">
+    <div class="section-title">Projects</div>
+    <h2 class="section-heading">Selected work</h2>
+    <div class="project-grid">
 
-    <section>
-      <h2>Skills</h2>
-      <div class="skills">
-        <div class="skill-group">
-          <h4>Programming</h4>
-          <p>Python, TypeScript, SQL</p>
+      <article class="project-card">
+        <div class="project-icon">AI</div>
+        <a href="https://github.com/davidhong12025-stack/awesome-opensource-ai" target="_blank" rel="noopener" class="project-title">
+          AI Open Source Discovery Platform
+        </a>
+        <p class="project-desc">
+          A curated platform for discovering open-source AI projects, models, tools, and infrastructure, updated daily.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">AI Ecosystem</span>
         </div>
-        <div class="skill-group">
-          <h4>AI &amp; NLP</h4>
-          <p>LLM API integration, RAG, AI agent development, chatbot development, Indonesian-language NLP</p>
+        <a href="https://github.com/davidhong12025-stack/awesome-opensource-ai" target="_blank" rel="noopener" class="project-link">
+          View on GitHub →
+        </a>
+      </article>
+
+      <article class="project-card">
+        <div class="project-icon">Ray</div>
+        <a href="https://github.com/davidhong12025-stack/rai" target="_blank" rel="noopener" class="project-title">
+          Distributed AI Compute Engine
+        </a>
+        <p class="project-desc">
+          A distributed runtime and AI library set for accelerating machine learning workloads at scale.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Distributed AI</span>
         </div>
-        <div class="skill-group">
-          <h4>Frameworks &amp; Tools</h4>
-          <p>PyTorch, Hugging Face Transformers, LangChain, Docker, Git</p>
+        <a href="https://github.com/davidhong12025-stack/rai" target="_blank" rel="noopener" class="project-link">
+          View on GitHub →
+        </a>
+      </article>
+
+      <article class="project-card">
+        <div class="project-icon">n8n</div>
+        <a href="https://github.com/davidhong12025-stack/n8n" target="_blank" rel="noopener" class="project-title">
+          AI Workflow Automation Platform
+        </a>
+        <p class="project-desc">
+          A workflow automation platform with native AI capabilities, combining visual building with custom code and 400+ integrations.
+        </p>
+        <div class="project-tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">Automation</span>
+        </div>
+        <a href="https://github.com/davidhong12025-stack/n8n" target="_blank" rel="noopener" class="project-link">
+          View on GitHub →
+        </a>
+      </article>
+
+      <article class="project-card">
+        <div class="project-icon">Java</div>
+        <a href="https://github.com/davidhong12025-stack/vibe-shop" target="_blank" rel="noopener" class="project-title">
+          Vibe Shop — E-Commerce Platform
+        </a>
+        <p class="project-desc">
+          An online shopping mall project built with Java, focusing on product catalog and order flow.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Java</span>
+          <span class="tag">E-Commerce</span>
+        </div>
+        <a href="https://github.com/davidhong12025-stack/vibe-shop" target="_blank" rel="noopener" class="project-link">
+          View on GitHub →
+        </a>
+      </article>
+
+      <article class="project-card">
+        <div class="project-icon">Java</div>
+        <a href="https://github.com/davidhong12025-stack/FirstSemiProject-mall-" target="_blank" rel="noopener" class="project-title">
+          Suit Mall — E-Commerce Project
+        </a>
+        <p class="project-desc">
+          A suit shopping mall project built with Java, covering catalog browsing and purchase flow.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Java</span>
+          <span class="tag">E-Commerce</span>
+        </div>
+        <a href="https://github.com/davidhong12025-stack/FirstSemiProject-mall-" target="_blank" rel="noopener" class="project-link">
+          View on GitHub →
+        </a>
+      </article>
+
+      <article class="project-card">
+        <div class="project-icon">Profile</div>
+        <a href="https://github.com/davidhong12025-stack/my-profile" target="_blank" rel="noopener" class="project-title">
+          Personal Profile Repository
+        </a>
+        <p class="project-desc">
+          A personal profile repository documenting background, skills, and project history.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Profile</span>
+        </div>
+        <a href="https://github.com/davidhong12025-stack/my-profile" target="_blank" rel="noopener" class="project-link">
+          View on GitHub →
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="section-title">Skills</div>
+    <h2 class="section-heading">Tools &amp; technologies</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Programming</h4>
+        <div class="skill-list">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">TypeScript</span>
+          <span class="skill-pill">SQL</span>
         </div>
       </div>
-    </section>
-
-    <section>
-      <h2>Education</h2>
-      <div class="card">
-        <h3>Bachelor of Computer Science — Binus University</h3>
-        <div class="meta">Graduated: September 2023</div>
-        <ul>
-          <li>Relevant coursework: Machine Learning, Natural Language Processing, Data Structures &amp; Algorithms, Database Systems</li>
-          <li>Final year project: Indonesian-language chatbot prototype using NLP techniques</li>
-        </ul>
+      <div class="skill-card">
+        <h4>AI &amp; NLP</h4>
+        <div class="skill-list">
+          <span class="skill-pill">LLM API integration</span>
+          <span class="skill-pill">RAG</span>
+          <span class="skill-pill">AI agent development</span>
+          <span class="skill-pill">Chatbot development</span>
+          <span class="skill-pill">Indonesian NLP</span>
+        </div>
       </div>
-    </section>
+      <div class="skill-card">
+        <h4>Frameworks &amp; Tools</h4>
+        <div class="skill-list">
+          <span class="skill-pill">PyTorch</span>
+          <span class="skill-pill">Hugging Face</span>
+          <span class="skill-pill">LangChain</span>
+          <span class="skill-pill">Docker</span>
+          <span class="skill-pill">Git</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <footer>
-      © 2026 Ardiansyah Putra
-    </footer>
-  </div>
+  <section id="education" class="section">
+    <div class="section-title">Education</div>
+    <h2 class="section-heading">Academic background</h2>
+    <div class="edu-card">
+      <div class="edu-main">
+        <h3>Bachelor of Computer Science</h3>
+        <div class="edu-school">Binus University</div>
+      </div>
+      <div class="edu-date">Graduated Sep 2023</div>
+      <ul class="edu-list">
+        <li>Relevant coursework: Machine Learning, Natural Language Processing, Data Structures &amp; Algorithms, Database Systems</li>
+        <li>Final year project: Indonesian-language chatbot prototype using NLP techniques</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Ardiansyah Putra · AI Engineer · Indonesia
+  </footer>
+
 </body>
 </html>
