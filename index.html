@@ -6,15 +6,16 @@
   <title>Ardiansyah Putra — AI Engineer</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #1e293b;
-      --card-hover: #263449;
+      --bg: #070b14;
+      --card: rgba(30, 41, 59, 0.55);
+      --card-hover: rgba(38, 52, 73, 0.75);
       --text: #e2e8f0;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent2: #a78bfa;
       --accent3: #f472b6;
-      --border: #334155;
+      --border: rgba(148, 163, 184, 0.18);
+      --glow: 0 0 24px rgba(56, 189, 248, 0.35);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -25,108 +26,142 @@
       line-height: 1.65;
       overflow-x: hidden;
       position: relative;
+      cursor: none;
     }
 
-    /* Aurora background animation */
+    /* Scroll progress bar */
+    #progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+      z-index: 100;
+      box-shadow: 0 0 12px var(--accent);
+      transition: width 0.1s linear;
+    }
+
+    /* Particle canvas */
+    #particles {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    }
+
+    /* Aurora overlay */
     body::before {
       content: "";
-      position: fixed;
-      inset: -50%;
+      position: fixed; inset: -40%;
       background:
-        radial-gradient(circle at 20% 30%, rgba(56,189,248,0.18), transparent 40%),
-        radial-gradient(circle at 80% 20%, rgba(167,139,250,0.16), transparent 40%),
-        radial-gradient(circle at 50% 80%, rgba(244,114,182,0.14), transparent 45%);
-      animation: aurora 18s ease-in-out infinite alternate;
-      z-index: -1;
-      pointer-events: none;
+        radial-gradient(circle at 20% 25%, rgba(56,189,248,0.16), transparent 42%),
+        radial-gradient(circle at 80% 20%, rgba(167,139,250,0.14), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(244,114,182,0.12), transparent 45%);
+      animation: aurora 20s ease-in-out infinite alternate;
+      z-index: 0; pointer-events: none;
     }
     @keyframes aurora {
-      0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+      0%   { transform: translate(0, 0) rotate(0) scale(1); }
       50%  { transform: translate(-3%, 2%) rotate(4deg) scale(1.08); }
       100% { transform: translate(3%, -2%) rotate(-3deg) scale(1.04); }
     }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    /* Custom cursor */
+    .cursor-ring {
+      position: fixed; width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px solid var(--accent); pointer-events: none;
+      z-index: 999; transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s, border-color 0.2s;
+      mix-blend-mode: screen;
+    }
+    .cursor-dot {
+      position: fixed; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); pointer-events: none;
+      z-index: 1000; transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    @media (hover: none) { body { cursor: auto; } .cursor-ring, .cursor-dot { display: none; } }
+
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
 
     /* Header */
-    header { padding: 90px 0 70px; border-bottom: 1px solid var(--border); }
+    header { padding: 100px 0 70px; border-bottom: 1px solid var(--border); }
     h1 {
-      font-size: 3rem;
-      letter-spacing: -0.02em;
+      font-size: 3.2rem; letter-spacing: -0.02em;
       background: linear-gradient(90deg, #fff, var(--accent), var(--accent2), #fff);
       background-size: 300% 100%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: gradientShift 6s linear infinite;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: gradientShift 5s linear infinite;
     }
     @keyframes gradientShift {
       0% { background-position: 0% 50%; }
       100% { background-position: 300% 50%; }
     }
     .role {
-      color: var(--accent);
-      font-size: 1.3rem;
-      margin-top: 8px;
-      font-weight: 600;
-      min-height: 1.8rem;
+      color: var(--accent); font-size: 1.35rem; margin-top: 10px;
+      font-weight: 600; min-height: 1.9rem; text-shadow: 0 0 18px rgba(56,189,248,0.5);
     }
-    .role .cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.2rem;
-      background: var(--accent);
-      margin-left: 3px;
-      animation: blink 1s step-end infinite;
-      vertical-align: middle;
+    .role .cursor-blink {
+      display: inline-block; width: 2px; height: 1.25rem; background: var(--accent);
+      margin-left: 4px; vertical-align: middle; animation: blink 1s step-end infinite;
     }
     @keyframes blink { 50% { opacity: 0; } }
-    .tagline { color: var(--muted); margin-top: 16px; max-width: 700px; font-size: 1.06rem; }
+    .tagline { color: var(--muted); margin-top: 18px; max-width: 720px; font-size: 1.07rem; }
+
     .contact-links { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
     .contact-links a {
       color: var(--text); text-decoration: none; font-size: 0.92rem;
-      background: var(--card); padding: 9px 16px; border-radius: 999px;
-      border: 1px solid var(--border); transition: all 0.25s ease;
+      background: var(--card); padding: 10px 16px; border-radius: 999px;
+      border: 1px solid var(--border); backdrop-filter: blur(10px);
+      transition: all 0.25s ease; position: relative; overflow: hidden;
     }
-    .contact-links a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(56,189,248,0.25);
+    .contact-links a::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(56,189,248,0.25), transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
     }
+    .contact-links a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); box-shadow: var(--glow); }
+    .contact-links a:hover::after { opacity: 1; }
 
-    /* Stats counter */
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 16px; margin-top: 40px;
-    }
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 44px; }
     .stat {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px; text-align: center;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      border-radius: 16px; padding: 20px; text-align: center;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .stat:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .stat .num { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .stat:hover { transform: translateY(-6px) scale(1.02); border-color: var(--accent); box-shadow: var(--glow); }
+    .stat .num {
+      font-size: 1.9rem; font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
     .stat .label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
 
     /* Sections */
-    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    section { padding: 68px 0; border-bottom: 1px solid var(--border); }
     h2 {
-      font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--muted); margin-bottom: 30px;
-      display: flex; align-items: center; gap: 10px;
+      font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--muted); margin-bottom: 30px; display: flex; align-items: center; gap: 10px;
     }
+    h2::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+
     .card {
-      background: var(--card); border-radius: 14px; padding: 24px;
-      border: 1px solid var(--border);
+      background: var(--card); border-radius: 16px; padding: 24px;
+      border: 1px solid var(--border); backdrop-filter: blur(14px);
       transition: transform 0.3s cubic-bezier(.2,.8,.2,1), border-color 0.3s, box-shadow 0.3s, background 0.3s;
-      transform-style: preserve-3d;
-      will-change: transform;
+      transform-style: preserve-3d; will-change: transform;
+      position: relative; overflow: hidden;
     }
+    .card::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(56,189,248,0.10), transparent 40%);
+      opacity: 0; transition: opacity 0.3s; pointer-events: none;
+    }
+    .card:hover::before { opacity: 1; }
     .card:hover {
-      background: var(--card-hover);
-      border-color: var(--accent);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.35), 0 0 0 1px rgba(56,189,248,0.15);
+      background: var(--card-hover); border-color: var(--accent);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(56,189,248,0.2);
     }
     .card h3 { font-size: 1.12rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .card .meta { color: var(--accent); font-size: 0.88rem; margin-bottom: 12px; font-weight: 500; }
@@ -135,72 +170,77 @@
     .card li { margin-bottom: 6px; color: var(--text); font-size: 0.95rem; }
     .card p { color: var(--muted); font-size: 0.95rem; }
 
-    /* Reveal on scroll */
-    .reveal {
-      opacity: 0; transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.2,1);
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(34px) scale(0.98); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
 
-    /* Skills with progress bars */
+    /* Skills */
     .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .skill-group {
-      background: var(--card); padding: 22px; border-radius: 14px;
-      border: 1px solid var(--border);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      background: var(--card); padding: 22px; border-radius: 16px;
+      border: 1px solid var(--border); backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .skill-group:hover { transform: translateY(-3px); border-color: var(--accent2); }
+    .skill-group:hover { transform: translateY(-4px); border-color: var(--accent2); box-shadow: 0 0 24px rgba(167,139,250,0.25); }
     .skill-group h4 { color: var(--accent2); font-size: 0.95rem; margin-bottom: 14px; }
     .skill-row { margin-bottom: 12px; }
     .skill-row .top { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
-    .bar { height: 7px; background: #0f172a; border-radius: 999px; overflow: hidden; }
+    .bar { height: 7px; background: rgba(15,23,42,0.8); border-radius: 999px; overflow: hidden; }
     .bar > span {
       display: block; height: 100%; width: 0;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+      background-size: 200% 100%;
       border-radius: 999px;
-      transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+      transition: width 1.3s cubic-bezier(.2,.8,.2,1);
+      animation: shimmer 2.5s linear infinite;
     }
+    @keyframes shimmer { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
 
     /* Badges */
     .badge-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .badge {
       background: rgba(56,189,248,0.1); color: var(--accent);
-      border: 1px solid rgba(56,189,248,0.3);
-      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem;
-      opacity: 0; transform: scale(0.6) translateY(10px);
-      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.2,1.4,.4,1), box-shadow 0.25s;
+      border: 1px solid rgba(56,189,248,0.35);
+      padding: 7px 13px; border-radius: 999px; font-size: 0.82rem;
+      opacity: 0; transform: scale(0.5) rotate(-8deg) translateY(12px);
+      transition: opacity 0.5s ease, transform 0.6s cubic-bezier(.2,1.6,.4,1), box-shadow 0.25s;
     }
-    .badge.visible { opacity: 1; transform: scale(1) translateY(0); }
-    .badge:hover { box-shadow: 0 0 16px rgba(56,189,248,0.45); border-color: var(--accent); }
+    .badge.visible { opacity: 1; transform: scale(1) rotate(0) translateY(0); }
+    .badge:hover { box-shadow: 0 0 20px rgba(56,189,248,0.55); border-color: var(--accent); transform: scale(1.08); }
 
     /* Back to top */
     #toTop {
-      position: fixed; right: 24px; bottom: 24px;
-      width: 46px; height: 46px; border-radius: 50%;
-      background: var(--card); border: 1px solid var(--border);
+      position: fixed; right: 24px; bottom: 24px; width: 48px; height: 48px;
+      border-radius: 50%; background: var(--card); border: 1px solid var(--border);
       color: var(--accent); font-size: 1.2rem; cursor: pointer;
-      display: grid; place-items: center;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.3s, transform 0.3s;
-      z-index: 10;
+      display: grid; place-items: center; backdrop-filter: blur(10px);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s, box-shadow 0.3s;
+      z-index: 20;
     }
     #toTop.show { opacity: 1; pointer-events: auto; }
-    #toTop:hover { transform: translateY(-3px); border-color: var(--accent); }
+    #toTop:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--glow); }
 
-    footer { padding: 44px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    footer { padding: 48px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
 
     @media (max-width: 600px) {
-      h1 { font-size: 2.1rem; }
-      header { padding: 56px 0 46px; }
+      h1 { font-size: 2.2rem; }
+      header { padding: 64px 0 50px; }
+      body { cursor: auto; }
+      .cursor-ring, .cursor-dot { display: none; }
     }
   </style>
 </head>
 <body>
+  <div id="progress"></div>
+  <canvas id="particles"></canvas>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
   <div class="container">
     <header>
       <h1 class="reveal">Ardiansyah Putra</h1>
       <div class="role reveal">
-        <span id="typed"></span><span class="cursor"></span>
+        <span id="typed"></span><span class="cursor-blink"></span>
       </div>
       <p class="tagline reveal">
         Building conversational AI and NLP solutions for Indonesian-language applications —
@@ -346,91 +386,170 @@
   <button id="toTop" aria-label="Back to top">↑</button>
 
   <script>
-    // 1. Typing effect for role
+    /* ---------- 1. Typing effect ---------- */
     const roles = ["AI Engineer", "Conversational AI & NLP", "Indonesian NLP Specialist", "AI Agent Developer"];
     const typedEl = document.getElementById("typed");
     let roleIdx = 0, charIdx = 0, deleting = false;
-    function typeLoop() {
+    (function typeLoop() {
       const current = roles[roleIdx];
       if (!deleting) {
         charIdx++;
         typedEl.textContent = current.slice(0, charIdx);
-        if (charIdx === current.length) {
-          deleting = true;
-          setTimeout(typeLoop, 1500);
-          return;
-        }
+        if (charIdx === current.length) { deleting = true; setTimeout(typeLoop, 1500); return; }
       } else {
         charIdx--;
         typedEl.textContent = current.slice(0, charIdx);
-        if (charIdx === 0) {
-          deleting = false;
-          roleIdx = (roleIdx + 1) % roles.length;
-        }
+        if (charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; }
       }
       setTimeout(typeLoop, deleting ? 45 : 85);
-    }
-    typeLoop();
+    })();
 
-    // 2. Reveal on scroll + progress bars + badges + counter
-    const revealEls = document.querySelectorAll(".reveal");
+    /* ---------- 2. Scroll progress ---------- */
+    const progress = document.getElementById("progress");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = pct + "%";
+    });
+
+    /* ---------- 3. Reveal + bars + badges + counters ---------- */
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
 
-          // progress bars
-          entry.target.querySelectorAll(".bar > span").forEach(bar => {
-            bar.style.width = bar.dataset.width + "%";
-          });
+        entry.target.querySelectorAll(".bar > span").forEach((bar, i) => {
+          setTimeout(() => { bar.style.width = bar.dataset.width + "%"; }, 120 * i);
+        });
 
-          // badges staggered
-          entry.target.querySelectorAll(".badge").forEach((b, i) => {
-            setTimeout(() => b.classList.add("visible"), 120 * i);
-          });
+        entry.target.querySelectorAll(".badge").forEach((b, i) => {
+          setTimeout(() => b.classList.add("visible"), 140 * i);
+        });
 
-          // counters
-          entry.target.querySelectorAll(".num[data-count]").forEach(el => {
-            if (el.dataset.done) return;
-            el.dataset.done = "1";
-            const target = +el.dataset.count;
-            let cur = 0;
-            const step = Math.max(1, Math.round(target / 30));
-            const timer = setInterval(() => {
-              cur += step;
-              if (cur >= target) { cur = target; clearInterval(timer); }
-              el.textContent = cur;
-            }, 40);
-          });
+        entry.target.querySelectorAll(".num[data-count]").forEach(el => {
+          if (el.dataset.done) return;
+          el.dataset.done = "1";
+          const target = +el.dataset.count;
+          let cur = 0;
+          const step = Math.max(1, Math.round(target / 30));
+          const timer = setInterval(() => {
+            cur += step;
+            if (cur >= target) { cur = target; clearInterval(timer); }
+            el.textContent = cur;
+          }, 40);
+        });
 
-          io.unobserve(entry.target);
-        }
+        io.unobserve(entry.target);
       });
     }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-    revealEls.forEach(el => io.observe(el));
-
-    // 3. 3D tilt on cards
+    /* ---------- 4. 3D tilt + spotlight on cards ---------- */
     document.querySelectorAll(".card").forEach(card => {
       card.addEventListener("mousemove", (e) => {
         const r = card.getBoundingClientRect();
-        const x = e.clientX - r.left;
-        const y = e.clientY - r.top;
-        const rx = ((y / r.height) - 0.5) * -8;
-        const ry = ((x / r.width) - 0.5) * 8;
-        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        card.style.setProperty("--mx", x + "px");
+        card.style.setProperty("--my", y + "px");
+        const rx = ((y / r.height) - 0.5) * -9;
+        const ry = ((x / r.width) - 0.5) * 9;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
       });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
+      card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+    });
+
+    /* ---------- 5. Back to top ---------- */
+    const toTop = document.getElementById("toTop");
+    window.addEventListener("scroll", () => {
+      toTop.classList.toggle("show", window.scrollY > 420);
+    });
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    /* ---------- 6. Custom cursor ---------- */
+    const ring = document.getElementById("cursorRing");
+    const dot = document.getElementById("cursorDot");
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let rx = mx, ry = my;
+    window.addEventListener("mousemove", (e) => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + "px"; dot.style.top = my + "px";
+    });
+    (function animateCursor() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      ring.style.left = rx + "px"; ring.style.top = ry + "px";
+      requestAnimationFrame(animateCursor);
+    })();
+    document.querySelectorAll("a, .card, .stat, .badge").forEach(el => {
+      el.addEventListener("mouseenter", () => {
+        ring.style.width = "52px"; ring.style.height = "52px";
+        ring.style.background = "rgba(56,189,248,0.12)";
+      });
+      el.addEventListener("mouseleave", () => {
+        ring.style.width = "34px"; ring.style.height = "34px";
+        ring.style.background = "transparent";
       });
     });
 
-    // 4. Back to top button
-    const toTop = document.getElementById("toTop");
-    window.addEventListener("scroll", () => {
-      toTop.classList.toggle("show", window.scrollY > 400);
-    });
-    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    /* ---------- 7. Particle canvas ---------- */
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let W, H, particles = [];
+    const COUNT = 70;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    for (let i = 0; i < COUNT; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        r: Math.random() * 1.8 + 0.6,
+        hue: Math.random() > 0.5 ? 200 : 265
+      });
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue}, 90%, 70%, 0.55)`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = `hsla(${p.hue}, 90%, 70%, 0.8)`;
+        ctx.fill();
+      });
+
+      // connections
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(56,189,248,${(1 - dist / 130) * 0.18})`;
+            ctx.lineWidth = 0.7;
+            ctx.shadowBlur = 0;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
   </script>
 </body>
 </html>
