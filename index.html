@@ -6,122 +6,388 @@
 <title>Ardiansyah Putra — AI Engineer</title>
 <style>
   :root {
-    --bg: #05060a; --panel: rgba(255,255,255,0.05); --line: rgba(255,255,255,0.12);
-    --text: #f1f5f9; --muted: #94a3b8;
-    --accent: #7c3aed; --accent2: #06b6d4; --accent3: #f472b6;
+    --bg: #030408;
+    --panel: rgba(255,255,255,0.045);
+    --line: rgba(255,255,255,0.10);
+    --text: #f1f5f9;
+    --muted: #8b97a8;
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+    --accent3: #f472b6;
+    --green: #34d399;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
+
+  /* ===== 배경: 오로라 + 그리드 ===== */
   .aurora {
-    position: fixed; inset: -30%; z-index: 0; pointer-events: none;
+    position: fixed; inset: -40%; z-index: 0; pointer-events: none;
     background:
-      radial-gradient(600px circle at 20% 20%, rgba(124,58,237,0.25), transparent 60%),
-      radial-gradient(700px circle at 80% 10%, rgba(6,182,212,0.2), transparent 60%),
-      radial-gradient(800px circle at 50% 90%, rgba(244,114,182,0.18), transparent 60%);
-    animation: auroraMove 18s ease-in-out infinite alternate;
-    filter: blur(20px);
+      radial-gradient(700px circle at 15% 20%, rgba(124,58,237,0.30), transparent 60%),
+      radial-gradient(800px circle at 85% 10%, rgba(6,182,212,0.22), transparent 60%),
+      radial-gradient(900px circle at 50% 95%, rgba(244,114,182,0.18), transparent 60%);
+    animation: auroraMove 20s ease-in-out infinite alternate;
+    filter: blur(24px);
   }
-  @keyframes auroraMove { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(4%,-3%) scale(1.08); } }
+  @keyframes auroraMove {
+    0% { transform: translate(0,0) scale(1); }
+    100% { transform: translate(5%,-4%) scale(1.10); }
+  }
   .grid-bg {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background-image:
-      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(circle at 50% 30%, black 35%, transparent 85%);
   }
+
+  /* ===== 상단 네비 ===== */
   nav {
-    position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
     z-index: 100; display: flex; align-items: center; gap: 4px;
-    padding: 8px 12px; background: rgba(10,12,20,0.7);
-    border: 1px solid var(--line); border-radius: 999px; backdrop-filter: blur(16px);
+    padding: 8px 14px;
+    background: rgba(8,10,18,0.72);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
-  nav .brand { font-weight: 700; font-size: 0.85rem; padding: 6px 12px; display: flex; align-items: center; gap: 8px; }
-  nav .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
-  nav a.link { padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; color: var(--muted); transition: 0.25s; }
-  nav a.link:hover { color: #fff; background: rgba(255,255,255,0.08); }
-  @media (max-width: 760px) { nav a.link { display: none; } }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
-  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 0 80px; position: relative; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
-  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 12px #34d399; animation: pulse 2s infinite; }
+  nav .brand {
+    font-weight: 800; font-size: 0.82rem; padding: 6px 12px;
+    display: flex; align-items: center; gap: 8px;
+    letter-spacing: -0.01em;
+  }
+  nav .brand .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    animation: pulse 2s infinite;
+  }
   @keyframes pulse { 50% { opacity: 0.4; transform: scale(1.4); } }
-  h1.hero-title {
-    font-size: clamp(2.8rem, 7vw, 5.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05;
-    background: linear-gradient(120deg, #fff 20%, #c4b5fd 45%, #67e8f9 70%, #fff 90%);
-    background-size: 250% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    animation: shimmer 8s linear infinite;
+  nav a.link {
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 0.76rem; color: var(--muted);
+    transition: 0.25s;
   }
-  @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 250% 50%; } }
-  .role { font-size: clamp(1rem, 2vw, 1.3rem); color: var(--accent2); margin-top: 16px; font-weight: 500; }
-  .tagline { color: var(--muted); max-width: 640px; margin-top: 20px; font-size: 1.05rem; }
-  .cta-row { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; transition: 0.25s; }
-  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 10px 30px rgba(124,58,237,0.4); }
-  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 44px rgba(124,58,237,0.55); }
-  .btn-ghost { background: var(--panel); border: 1px solid var(--line); color: var(--text); backdrop-filter: blur(10px); }
-  .btn-ghost:hover { border-color: var(--accent2); transform: translateY(-3px); }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 50px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; text-align: center; backdrop-filter: blur(12px); transition: 0.25s; }
-  .stat:hover { transform: translateY(-5px); border-color: var(--accent2); }
-  .stat .num { font-size: 2.2rem; font-weight: 800; background: linear-gradient(120deg, var(--accent2), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .stat .lab { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-  section { padding: 90px 0; position: relative; z-index: 2; }
-  .sec-label { display: flex; align-items: center; gap: 12px; font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+  nav a.link:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  @media (max-width: 780px) { nav a.link { display: none; } }
+
+  .wrap {
+    max-width: 1180px; margin: 0 auto; padding: 0 28px;
+    position: relative; z-index: 2;
+  }
+
+  /* ===== 히어로 ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 140px 0 90px;
+    position: relative;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 22px;
+  }
+  .eyebrow .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    animation: pulse 2s infinite;
+  }
+  h1.hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+    background: linear-gradient(120deg, #fff 15%, #c4b5fd 40%, #67e8f9 65%, #fff 90%);
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 7s linear infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 260% 50%; }
+  }
+  .role {
+    font-size: clamp(1rem, 2.2vw, 1.35rem);
+    color: var(--accent2);
+    margin-top: 18px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .tagline {
+    color: var(--muted);
+    max-width: 660px;
+    margin-top: 22px;
+    font-size: 1.06rem;
+    line-height: 1.8;
+  }
+  .cta-row {
+    margin-top: 38px;
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-size: 0.9rem; font-weight: 600;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    box-shadow: 0 12px 34px rgba(124,58,237,0.45);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 48px rgba(124,58,237,0.6);
+  }
+  .btn-ghost {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+    backdrop-filter: blur(10px);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent2);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(6,182,212,0.2);
+  }
+
+  /* ===== 통계 ===== */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-top: 60px;
+  }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    backdrop-filter: blur(14px);
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .stat:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent2);
+  }
+  .stat .num {
+    font-size: 2.4rem;
+    font-weight: 800;
+    background: linear-gradient(120deg, var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat .lab {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== 섹션 공통 ===== */
+  section { padding: 100px 0; position: relative; z-index: 2; }
+  .sec-label {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 22px;
+  }
   .sec-label .num { color: var(--accent2); font-weight: 700; }
-  .sec-label .line { flex: 1; height: 1px; background: var(--line); }
-  h2.sec-title { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 36px; }
-  h2.sec-title .grad { background: linear-gradient(120deg, var(--accent2), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .glass { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; backdrop-filter: blur(12px); transition: 0.3s; }
-  .glass:hover { border-color: rgba(124,58,237,0.5); transform: translateY(-4px); }
-  .about-text { font-size: 1.06rem; color: #cbd5e1; max-width: 820px; line-height: 1.85; }
-  .about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 0.84rem; transition: 0.25s; }
-  .pill:hover { border-color: var(--accent2); transform: translateY(-2px); }
-  .timeline { display: grid; gap: 20px; }
-  .exp-card { padding: 28px; }
-  .exp-card .top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .exp-card h3 { font-size: 1.2rem; }
+  .sec-label .line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--line), transparent);
+  }
+  h2.sec-title {
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin-bottom: 42px;
+    line-height: 1.12;
+  }
+  h2.sec-title .grad {
+    background: linear-gradient(120deg, var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ===== 글래스 카드 ===== */
+  .glass {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    backdrop-filter: blur(14px);
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s, background 0.35s;
+  }
+  .glass:hover {
+    border-color: rgba(124,58,237,0.5);
+    background: rgba(255,255,255,0.07);
+    transform: translateY(-5px);
+  }
+
+  /* ===== About ===== */
+  .about-text {
+    font-size: 1.08rem;
+    color: #cbd5e1;
+    max-width: 840px;
+    line-height: 1.9;
+  }
+  .about-links {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line);
+    font-size: 0.84rem; transition: 0.25s;
+  }
+  .pill:hover {
+    border-color: var(--accent2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(6,182,212,0.18);
+  }
+
+  /* ===== Experience ===== */
+  .timeline { display: grid; gap: 22px; }
+  .exp-card { padding: 30px; }
+  .exp-card .top {
+    display: flex; justify-content: space-between; flex-wrap: wrap;
+    gap: 8px; margin-bottom: 14px;
+  }
+  .exp-card h3 { font-size: 1.25rem; font-weight: 700; }
   .exp-card .company { color: var(--accent2); font-weight: 600; }
   .exp-card .date { font-size: 0.82rem; color: var(--muted); }
   .exp-card ul { padding-left: 20px; margin-top: 10px; }
-  .exp-card li { color: #cbd5e1; margin-bottom: 6px; font-size: 0.94rem; }
-  .exp-card .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .exp-card li {
+    color: #cbd5e1; margin-bottom: 7px; font-size: 0.95rem;
+  }
 
-  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  /* ===== Projects ===== */
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 22px;
+  }
   a.proj-link { display: flex; text-decoration: none; color: inherit; }
-  .proj { padding: 26px; display: flex; flex-direction: column; width: 100%; }
-  .proj .tag { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent3); margin-bottom: 8px; font-weight: 600; }
-  .proj h3 { font-size: 1.15rem; margin-bottom: 8px; }
-  .proj .stack { font-size: 0.8rem; color: var(--accent2); margin-bottom: 10px; }
-  .proj p { color: var(--muted); font-size: 0.92rem; flex: 1; }
-  .proj .when { font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
-  .proj .open-hint { margin-top: 16px; font-size: 0.78rem; color: var(--accent2); opacity: 0.75; transition: 0.25s; }
-  a.proj-link:hover .proj .open-hint { opacity: 1; transform: translateX(4px); }
+  .proj {
+    padding: 28px; display: flex; flex-direction: column;
+    width: 100%; position: relative;
+  }
+  .proj .tag {
+    font-size: 0.70rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent3); margin-bottom: 10px; font-weight: 700;
+  }
+  .proj h3 { font-size: 1.18rem; margin-bottom: 8px; font-weight: 700; }
+  .proj .stack {
+    font-size: 0.80rem; color: var(--accent2); margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .proj p { color: var(--muted); font-size: 0.93rem; flex: 1; }
+  .proj .when {
+    font-size: 0.76rem; color: var(--muted); margin-top: 14px;
+    opacity: 0.8;
+  }
+  .proj .open-hint {
+    margin-top: 18px;
+    font-size: 0.80rem;
+    color: var(--accent2);
+    opacity: 0.75;
+    transition: 0.25s;
+    font-weight: 500;
+  }
+  a.proj-link:hover .proj .open-hint {
+    opacity: 1;
+    transform: translateX(5px);
+  }
 
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-  .skill-card { padding: 24px; }
-  .skill-card h4 { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent2); margin-bottom: 16px; }
-  .skill-row { margin-bottom: 12px; }
-  .skill-row .top { display: flex; justify-content: space-between; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; }
-  .bar { height: 7px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
-  .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 999px; animation: fillBar 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+  /* ===== Skills ===== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 22px;
+  }
+  .skill-card { padding: 26px; }
+  .skill-card h4 {
+    font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 18px;
+  }
+  .skill-row { margin-bottom: 14px; }
+  .skill-row .top {
+    display: flex; justify-content: space-between;
+    font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px;
+  }
+  .bar {
+    height: 7px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar > span {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 999px;
+    animation: fillBar 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
   @keyframes fillBar { from { width: 0; } }
-  .w95 { width: 95%; } .w92 { width: 92%; } .w90 { width: 90%; } .w88 { width: 88%; } .w85 { width: 85%; } .w82 { width: 82%; } .w80 { width: 80%; } .w94 { width: 94%; }
-  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 0.84rem; transition: 0.25s; }
-  .badge:hover { border-color: var(--accent3); box-shadow: 0 0 20px rgba(244,114,182,0.3); }
-  .edu { padding: 28px; }
-  .edu h3 { font-size: 1.15rem; }
-  .edu .date { color: var(--accent2); font-size: 0.86rem; margin: 6px 0 10px; }
+  .w95 { width: 95%; } .w92 { width: 92%; } .w90 { width: 90%; }
+  .w88 { width: 88%; } .w85 { width: 85%; } .w82 { width: 82%; }
+  .w80 { width: 80%; } .w94 { width: 94%; }
+
+  /* ===== Badges ===== */
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line);
+    font-size: 0.84rem; transition: 0.25s;
+  }
+  .badge:hover {
+    border-color: var(--accent3);
+    box-shadow: 0 0 24px rgba(244,114,182,0.3);
+    transform: translateY(-2px);
+  }
+
+  /* ===== Education ===== */
+  .edu { padding: 30px; }
+  .edu h3 { font-size: 1.18rem; font-weight: 700; }
+  .edu .date {
+    color: var(--accent2); font-size: 0.86rem; margin: 8px 0 12px;
+  }
   .edu ul { padding-left: 20px; }
-  .edu li { color: #cbd5e1; margin-bottom: 6px; font-size: 0.94rem; }
-  footer { padding: 50px 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); position: relative; z-index: 2; }
+  .edu li {
+    color: #cbd5e1; margin-bottom: 7px; font-size: 0.94rem;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    padding: 56px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.84rem;
+    border-top: 1px solid var(--line);
+    position: relative; z-index: 2;
+  }
   footer a { color: var(--accent2); }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    section { padding: 76px 0; }
+    .wrap { padding: 0 20px; }
+    h1.hero-title { font-size: 2.6rem; }
+  }
 </style>
 </head>
 <body>
@@ -144,7 +410,10 @@
     <div class="eyebrow"><span class="dot"></span> Available for AI / NLP roles</div>
     <h1 class="hero-title">Ardiansyah<br/>Putra</h1>
     <div class="role">AI Engineer · Conversational AI &amp; NLP · Indonesian NLP Specialist</div>
-    <p class="tagline">Building conversational AI and NLP solutions for Indonesian-language applications — from chatbot engines to enterprise onboarding agents and RAG systems.</p>
+    <p class="tagline">
+      Building conversational AI and NLP solutions for Indonesian-language applications —
+      from chatbot engines to enterprise onboarding agents and RAG systems.
+    </p>
     <div class="cta-row">
       <a class="btn btn-primary" href="mailto:davidhong12025@gmail.com">📧 Email Me</a>
       <a class="btn btn-ghost" href="https://github.com/davidhong12025-stack" target="_blank">🐙 GitHub Profile</a>
@@ -161,7 +430,13 @@
   <section id="about">
     <div class="sec-label"><span class="num">01</span> About <span class="line"></span></div>
     <h2 class="sec-title">Turning language into <span class="grad">intelligent systems</span></h2>
-    <p class="about-text">AI Engineer with hands-on experience building conversational AI and NLP solutions for Indonesian-language applications. Skilled in developing chatbot engines, designing dialogue flows, and deploying AI agents for enterprise onboarding. Experienced in delivering practical AI solutions across startup environments, with active open-source contributions on GitHub.</p>
+    <p class="about-text">
+      AI Engineer with hands-on experience building conversational AI and NLP solutions
+      for Indonesian-language applications. Skilled in developing chatbot engines,
+      designing dialogue flows, and deploying AI agents for enterprise onboarding.
+      Experienced in delivering practical AI solutions across startup environments,
+      with active open-source contributions on GitHub.
+    </p>
     <div class="about-links">
       <a class="pill" href="https://github.com/davidhong12025-stack" target="_blank">🐙 GitHub Profile</a>
       <a class="pill" href="mailto:davidhong12025@gmail.com">📧 davidhong12025@gmail.com</a>
@@ -174,7 +449,10 @@
     <h2 class="sec-title">Where I've <span class="grad">shipped AI</span></h2>
     <div class="timeline">
       <div class="glass exp-card">
-        <div class="top"><div><h3>AI Engineer</h3><div class="company">Kulu</div></div><div class="date">January 2025 – October 2026 · Indonesia</div></div>
+        <div class="top">
+          <div><h3>AI Engineer</h3><div class="company">Kulu</div></div>
+          <div class="date">January 2025 – October 2026 · Indonesia</div>
+        </div>
         <ul>
           <li>Built enterprise onboarding conversational processes using AI voice and chat agents.</li>
           <li>Designed and implemented dialogue flows to automate user onboarding for SaaS clients.</li>
@@ -183,7 +461,10 @@
         </ul>
       </div>
       <div class="glass exp-card">
-        <div class="top"><div><h3>AI Engineer</h3><div class="company">Kata.ai</div></div><div class="date">February 2024 – November 2024 · Indonesia</div></div>
+        <div class="top">
+          <div><h3>AI Engineer</h3><div class="company">Kata.ai</div></div>
+          <div class="date">February 2024 – November 2024 · Indonesia</div>
+        </div>
         <ul>
           <li>Developed an Indonesian-language chatbot engine, improving natural language understanding for local conversational contexts.</li>
           <li>Built and optimized NLP pipelines to support intent recognition and response generation in Bahasa Indonesia.</li>
@@ -254,7 +535,11 @@
     <div class="sec-label"><span class="num">05</span> Achievements <span class="line"></span></div>
     <h2 class="sec-title">Open-source <span class="grad">footprint</span></h2>
     <div class="glass exp-card">
-      <p style="color:#cbd5e1;">Active contributor on GitHub (<a href="https://github.com/davidhong12025-stack" target="_blank" style="color:#06b6d4;">davidhong12025-stack</a>) with multiple community badges earned through open-source collaboration and PR workflows.</p>
+      <p style="color:#cbd5e1;">
+        Active contributor on GitHub
+        (<a href="https://github.com/davidhong12025-stack" target="_blank" style="color:#06b6d4;">davidhong12025-stack</a>)
+        with multiple community badges earned through open-source collaboration and PR workflows.
+      </p>
       <div class="badges">
         <a class="badge" href="https://github.com/davidhong12025-stack" target="_blank">🐱 Starstruck</a>
         <a class="badge" href="https://github.com/davidhong12025-stack" target="_blank">🦈 Pull Shark</a>
