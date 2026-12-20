@@ -27,9 +27,11 @@
   }
   a { color: inherit; text-decoration: none; }
 
-  /* ===== 배경: 오로라 + 그리드 ===== */
+  /* ===== 배경 레이어 ===== */
+  .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
   .aurora {
-    position: fixed; inset: -40%; z-index: 0; pointer-events: none;
+    position: absolute; inset: -40%;
     background:
       radial-gradient(700px circle at 15% 20%, rgba(124,58,237,0.30), transparent 60%),
       radial-gradient(800px circle at 85% 10%, rgba(6,182,212,0.22), transparent 60%),
@@ -41,13 +43,62 @@
     0% { transform: translate(0,0) scale(1); }
     100% { transform: translate(5%,-4%) scale(1.10); }
   }
+
   .grid-bg {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    position: absolute; inset: 0;
     background-image:
       linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: radial-gradient(circle at 50% 30%, black 35%, transparent 85%);
+  }
+
+  /* SVG 뉴럴 네트워크 배경 */
+  .neural-bg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    opacity: 0.55;
+  }
+  .neural-bg .node { fill: #67e8f9; }
+  .neural-bg .node.pink { fill: #f472b6; }
+  .neural-bg .node.purple { fill: #a78bfa; }
+  .neural-bg .edge {
+    stroke: rgba(103,232,249,0.28);
+    stroke-width: 1;
+    fill: none;
+  }
+  .neural-bg .edge.pink { stroke: rgba(244,114,182,0.22); }
+  .neural-bg .pulse {
+    stroke: rgba(103,232,249,0.75);
+    stroke-width: 1.6;
+    stroke-dasharray: 6 220;
+    animation: flow 6s linear infinite;
+  }
+  @keyframes flow { to { stroke-dashoffset: -452; } }
+
+  /* 대각선 데이터 라인 */
+  .diagonal-lines {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      115deg,
+      transparent 0 180px,
+      rgba(124,58,237,0.05) 180px 181px
+    );
+    mask-image: radial-gradient(circle at 70% 60%, black 20%, transparent 80%);
+  }
+
+  /* 글로우 오브 */
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(70px); opacity: 0.5;
+    animation: floatOrb 16s ease-in-out infinite alternate;
+  }
+  .orb.a { width: 420px; height: 420px; background: #7c3aed; top: 5%; right: -120px; }
+  .orb.b { width: 340px; height: 340px; background: #06b6d4; bottom: 8%; left: -100px; animation-delay: -6s; }
+  .orb.c { width: 280px; height: 280px; background: #f472b6; top: 45%; left: 40%; opacity: 0.3; animation-delay: -10s; }
+  @keyframes floatOrb {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-50px) scale(1.12); }
   }
 
   /* ===== 상단 네비 ===== */
@@ -64,7 +115,6 @@
   nav .brand {
     font-weight: 800; font-size: 0.82rem; padding: 6px 12px;
     display: flex; align-items: center; gap: 8px;
-    letter-spacing: -0.01em;
   }
   nav .brand .dot {
     width: 8px; height: 8px; border-radius: 50%;
@@ -124,7 +174,6 @@
     color: var(--accent2);
     margin-top: 18px;
     font-weight: 500;
-    letter-spacing: -0.01em;
   }
   .tagline {
     color: var(--muted);
@@ -196,7 +245,6 @@
     font-size: 0.78rem;
     color: var(--muted);
     margin-top: 4px;
-    letter-spacing: 0.04em;
   }
 
   /* ===== 섹션 공통 ===== */
@@ -238,7 +286,6 @@
     transform: translateY(-5px);
   }
 
-  /* ===== About ===== */
   .about-text {
     font-size: 1.08rem;
     color: #cbd5e1;
@@ -260,7 +307,6 @@
     box-shadow: 0 8px 24px rgba(6,182,212,0.18);
   }
 
-  /* ===== Experience ===== */
   .timeline { display: grid; gap: 22px; }
   .exp-card { padding: 30px; }
   .exp-card .top {
@@ -275,7 +321,6 @@
     color: #cbd5e1; margin-bottom: 7px; font-size: 0.95rem;
   }
 
-  /* ===== Projects ===== */
   .projects {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -313,7 +358,6 @@
     transform: translateX(5px);
   }
 
-  /* ===== Skills ===== */
   .skills-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -346,7 +390,6 @@
   .w88 { width: 88%; } .w85 { width: 85%; } .w82 { width: 82%; }
   .w80 { width: 80%; } .w94 { width: 94%; }
 
-  /* ===== Badges ===== */
   .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
   .badge {
     display: inline-flex; align-items: center; gap: 8px;
@@ -360,7 +403,6 @@
     transform: translateY(-2px);
   }
 
-  /* ===== Education ===== */
   .edu { padding: 30px; }
   .edu h3 { font-size: 1.18rem; font-weight: 700; }
   .edu .date {
@@ -371,7 +413,6 @@
     color: #cbd5e1; margin-bottom: 7px; font-size: 0.94rem;
   }
 
-  /* ===== Footer ===== */
   footer {
     padding: 56px 0;
     text-align: center;
@@ -387,13 +428,110 @@
     section { padding: 76px 0; }
     .wrap { padding: 0 20px; }
     h1.hero-title { font-size: 2.6rem; }
+    .neural-bg { opacity: 0.35; }
   }
 </style>
 </head>
 <body>
 
-<div class="aurora"></div>
-<div class="grid-bg"></div>
+<!-- ===== 배경 그림 레이어 ===== -->
+<div class="bg-layer" aria-hidden="true">
+  <div class="aurora"></div>
+  <div class="grid-bg"></div>
+  <div class="diagonal-lines"></div>
+
+  <!-- 뉴럴 네트워크 SVG 일러스트 -->
+  <svg class="neural-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <!-- 연결선 -->
+    <g class="edge">
+      <line x1="140" y1="180" x2="360" y2="260" />
+      <line x1="360" y1="260" x2="560" y2="180" />
+      <line x1="560" y1="180" x2="780" y2="280" />
+      <line x1="780" y1="280" x2="1000" y2="190" />
+      <line x1="1000" y1="190" x2="1240" y2="270" />
+
+      <line x1="180" y1="520" x2="400" y2="440" />
+      <line x1="400" y1="440" x2="620" y2="520" />
+      <line x1="620" y1="520" x2="840" y2="430" />
+      <line x1="840" y1="430" x2="1080" y2="520" />
+      <line x1="1080" y1="520" x2="1300" y2="440" />
+
+      <line x1="260" y1="720" x2="480" y2="640" />
+      <line x1="480" y1="640" x2="700" y2="730" />
+      <line x1="700" y1="730" x2="920" y2="640" />
+      <line x1="920" y1="640" x2="1160" y2="720" />
+
+      <!-- 레이어 간 연결 -->
+      <line x1="360" y1="260" x2="400" y2="440" />
+      <line x1="560" y1="180" x2="620" y2="520" />
+      <line x1="780" y1="280" x2="840" y2="430" />
+      <line x1="1000" y1="190" x2="1080" y2="520" />
+      <line x1="400" y1="440" x2="480" y2="640" />
+      <line x1="620" y1="520" x2="700" y2="730" />
+      <line x1="840" y1="430" x2="920" y2="640" />
+      <line x1="1080" y1="520" x2="1160" y2="720" />
+    </g>
+
+    <g class="edge pink">
+      <line x1="140" y1="180" x2="400" y2="440" />
+      <line x1="560" y1="180" x2="840" y2="430" />
+      <line x1="1000" y1="190" x2="1160" y2="720" />
+      <line x1="180" y1="520" x2="360" y2="260" />
+      <line x1="620" y1="520" x2="1000" y2="190" />
+      <line x1="260" y1="720" x2="620" y2="520" />
+    </g>
+
+    <!-- 흐르는 펄스 -->
+    <g class="pulse">
+      <line x1="140" y1="180" x2="360" y2="260" />
+      <line x1="780" y1="280" x2="1000" y2="190" />
+      <line x1="400" y1="440" x2="620" y2="520" />
+      <line x1="840" y1="430" x2="1080" y2="520" />
+      <line x1="480" y1="640" x2="700" y2="730" />
+    </g>
+
+    <!-- 노드 -->
+    <g class="node">
+      <circle cx="140" cy="180" r="5" />
+      <circle cx="360" cy="260" r="6" />
+      <circle cx="560" cy="180" r="5" />
+      <circle cx="780" cy="280" r="6" />
+      <circle cx="1000" cy="190" r="5" />
+      <circle cx="1240" cy="270" r="6" />
+      <circle cx="180" cy="520" r="5" />
+      <circle cx="400" cy="440" r="6" />
+      <circle cx="620" cy="520" r="5" />
+      <circle cx="840" cy="430" r="6" />
+      <circle cx="1080" cy="520" r="5" />
+      <circle cx="1300" cy="440" r="6" />
+      <circle cx="260" cy="720" r="5" />
+      <circle cx="480" cy="640" r="6" />
+      <circle cx="700" cy="730" r="5" />
+      <circle cx="920" cy="640" r="6" />
+      <circle cx="1160" cy="720" r="5" />
+    </g>
+
+    <g class="node pink">
+      <circle cx="260" cy="300" r="4" />
+      <circle cx="700" cy="340" r="4" />
+      <circle cx="1120" cy="360" r="4" />
+      <circle cx="520" cy="760" r="4" />
+      <circle cx="1020" cy="780" r="4" />
+    </g>
+
+    <g class="node purple">
+      <circle cx="460" cy="120" r="4" />
+      <circle cx="900" cy="120" r="4" />
+      <circle cx="1320" cy="600" r="4" />
+      <circle cx="120" cy="700" r="4" />
+    </g>
+  </svg>
+
+  <!-- 글로우 오브 -->
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div class="orb c"></div>
+</div>
 
 <nav>
   <div class="brand"><span class="dot"></span> Ardiansyah</div>
@@ -516,59 +654,4 @@
       </div>
       <div class="glass skill-card">
         <h4>AI &amp; NLP</h4>
-        <div class="skill-row"><div class="top"><span>LLM API Integration</span><span>92%</span></div><div class="bar"><span class="w92"></span></div></div>
-        <div class="skill-row"><div class="top"><span>RAG</span><span>88%</span></div><div class="bar"><span class="w88"></span></div></div>
-        <div class="skill-row"><div class="top"><span>AI Agents</span><span>90%</span></div><div class="bar"><span class="w90"></span></div></div>
-        <div class="skill-row"><div class="top"><span>Indonesian NLP</span><span>94%</span></div><div class="bar"><span class="w94"></span></div></div>
-      </div>
-      <div class="glass skill-card">
-        <h4>Frameworks &amp; Tools</h4>
-        <div class="skill-row"><div class="top"><span>PyTorch</span><span>82%</span></div><div class="bar"><span class="w82"></span></div></div>
-        <div class="skill-row"><div class="top"><span>Hugging Face</span><span>88%</span></div><div class="bar"><span class="w88"></span></div></div>
-        <div class="skill-row"><div class="top"><span>LangChain</span><span>90%</span></div><div class="bar"><span class="w90"></span></div></div>
-        <div class="skill-row"><div class="top"><span>Docker / Git</span><span>85%</span></div><div class="bar"><span class="w85"></span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="badges">
-    <div class="sec-label"><span class="num">05</span> Achievements <span class="line"></span></div>
-    <h2 class="sec-title">Open-source <span class="grad">footprint</span></h2>
-    <div class="glass exp-card">
-      <p style="color:#cbd5e1;">
-        Active contributor on GitHub
-        (<a href="https://github.com/davidhong12025-stack" target="_blank" style="color:#06b6d4;">davidhong12025-stack</a>)
-        with multiple community badges earned through open-source collaboration and PR workflows.
-      </p>
-      <div class="badges">
-        <a class="badge" href="https://github.com/davidhong12025-stack" target="_blank">🐱 Starstruck</a>
-        <a class="badge" href="https://github.com/davidhong12025-stack" target="_blank">🦈 Pull Shark</a>
-        <a class="badge" href="https://github.com/davidhong12025-stack" target="_blank">⚡ YOLO</a>
-        <a class="badge" href="https://github.com/davidhong12025-stack" target="_blank">🤠 Quickdraw</a>
-        <a class="badge" href="https://github.com/davidhong12025-stack" target="_blank">🧠 Galaxy Brain</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="education">
-    <div class="sec-label"><span class="num">06</span> Education <span class="line"></span></div>
-    <h2 class="sec-title">Academic <span class="grad">foundation</span></h2>
-    <div class="glass edu">
-      <h3>Bachelor of Computer Science — Binus University</h3>
-      <div class="date">Graduated: September 2023</div>
-      <ul>
-        <li>Relevant coursework: Machine Learning, Natural Language Processing, Data Structures &amp; Algorithms, Database Systems</li>
-        <li>Final year project: Indonesian-language chatbot prototype using NLP techniques</li>
-      </ul>
-    </div>
-  </section>
-</div>
-
-<footer>
-  © 2026 Ardiansyah Putra ·
-  <a href="mailto:davidhong12025@gmail.com">davidhong12025@gmail.com</a> ·
-  <a href="https://github.com/davidhong12025-stack" target="_blank">GitHub</a>
-</footer>
-
-</body>
-</html>
+        <
