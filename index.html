@@ -53,38 +53,102 @@
     mask-image: radial-gradient(circle at 50% 30%, black 35%, transparent 85%);
   }
 
-  /* SVG 뉴럴 네트워크 배경 */
+  /* 뉴럴 네트워크 배경 */
   .neural-bg {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
-    opacity: 0.55;
+    opacity: 0.45;
   }
   .neural-bg .node { fill: #67e8f9; }
   .neural-bg .node.pink { fill: #f472b6; }
   .neural-bg .node.purple { fill: #a78bfa; }
-  .neural-bg .edge {
-    stroke: rgba(103,232,249,0.28);
-    stroke-width: 1;
-    fill: none;
-  }
-  .neural-bg .edge.pink { stroke: rgba(244,114,182,0.22); }
+  .neural-bg .edge { stroke: rgba(103,232,249,0.25); stroke-width: 1; fill: none; }
+  .neural-bg .edge.pink { stroke: rgba(244,114,182,0.2); }
   .neural-bg .pulse {
-    stroke: rgba(103,232,249,0.75);
+    stroke: rgba(103,232,249,0.8);
     stroke-width: 1.6;
     stroke-dasharray: 6 220;
     animation: flow 6s linear infinite;
   }
   @keyframes flow { to { stroke-dashoffset: -452; } }
 
-  /* 대각선 데이터 라인 */
-  .diagonal-lines {
-    position: absolute; inset: 0;
-    background-image: repeating-linear-gradient(
-      115deg,
-      transparent 0 180px,
-      rgba(124,58,237,0.05) 180px 181px
-    );
-    mask-image: radial-gradient(circle at 70% 60%, black 20%, transparent 80%);
+  /* ===== 코딩하는 사람 일러스트 ===== */
+  .coder-wrap {
+    position: absolute;
+    right: 2%;
+    bottom: 4%;
+    width: min(460px, 38vw);
+    opacity: 0.55;
+    animation: coderFloat 7s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 40px rgba(6,182,212,0.25));
+  }
+  @keyframes coderFloat {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-16px); }
+  }
+  .coder-wrap svg { width: 100%; height: auto; display: block; }
+
+  /* 노트북 화면 코드 라인 흐름 */
+  .code-line {
+    stroke: #67e8f9;
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.85;
+    stroke-dasharray: 18 10;
+    animation: codeScroll 2.2s linear infinite;
+  }
+  .code-line.delay1 { animation-delay: -0.4s; stroke: #a78bfa; }
+  .code-line.delay2 { animation-delay: -0.9s; stroke: #f472b6; }
+  .code-line.delay3 { animation-delay: -1.4s; stroke: #34d399; }
+  @keyframes codeScroll {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -56; }
+  }
+
+  /* 손가락 타이핑 애니메이션 */
+  .typing-hand {
+    animation: typeTap 0.55s ease-in-out infinite alternate;
+    transform-origin: center bottom;
+  }
+  @keyframes typeTap {
+    from { transform: translateY(0); }
+    to { transform: translateY(-3px); }
+  }
+
+  /* 떠다니는 코드 기호 */
+  .float-code {
+    position: absolute;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-weight: 700;
+    color: rgba(103,232,249,0.35);
+    user-select: none;
+    animation: floatCode 9s ease-in-out infinite alternate;
+    text-shadow: 0 0 18px rgba(6,182,212,0.4);
+  }
+  .float-code.c1 { top: 12%; left: 6%; font-size: 2.2rem; color: rgba(167,139,250,0.35); animation-delay: -1s; }
+  .float-code.c2 { top: 26%; left: 20%; font-size: 1.6rem; color: rgba(244,114,182,0.3); animation-delay: -3s; }
+  .float-code.c3 { bottom: 18%; left: 10%; font-size: 1.9rem; color: rgba(52,211,153,0.3); animation-delay: -5s; }
+  .float-code.c4 { top: 40%; right: 8%; font-size: 1.8rem; color: rgba(103,232,249,0.3); animation-delay: -2s; }
+  .float-code.c5 { bottom: 30%; right: 30%; font-size: 1.5rem; color: rgba(167,139,250,0.28); animation-delay: -6s; }
+  @keyframes floatCode {
+    0% { transform: translateY(0) rotate(-3deg); opacity: 0.5; }
+    100% { transform: translateY(-26px) rotate(4deg); opacity: 0.9; }
+  }
+
+  /* 반짝이는 별 */
+  .sparkle {
+    position: absolute; width: 4px; height: 4px; border-radius: 50%;
+    background: #fff; box-shadow: 0 0 10px #fff;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  .sparkle.s1 { top: 18%; left: 30%; animation-delay: 0s; }
+  .sparkle.s2 { top: 60%; left: 14%; animation-delay: .8s; }
+  .sparkle.s3 { top: 30%; right: 18%; animation-delay: 1.4s; }
+  .sparkle.s4 { bottom: 22%; left: 42%; animation-delay: 2s; }
+  .sparkle.s5 { top: 75%; right: 26%; animation-delay: 2.6s; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.7); }
+    50% { opacity: 1; transform: scale(1.5); }
   }
 
   /* 글로우 오브 */
@@ -317,9 +381,7 @@
   .exp-card .company { color: var(--accent2); font-weight: 600; }
   .exp-card .date { font-size: 0.82rem; color: var(--muted); }
   .exp-card ul { padding-left: 20px; margin-top: 10px; }
-  .exp-card li {
-    color: #cbd5e1; margin-bottom: 7px; font-size: 0.95rem;
-  }
+  .exp-card li { color: #cbd5e1; margin-bottom: 7px; font-size: 0.95rem; }
 
   .projects {
     display: grid;
@@ -327,36 +389,17 @@
     gap: 22px;
   }
   a.proj-link { display: flex; text-decoration: none; color: inherit; }
-  .proj {
-    padding: 28px; display: flex; flex-direction: column;
-    width: 100%; position: relative;
-  }
+  .proj { padding: 28px; display: flex; flex-direction: column; width: 100%; position: relative; }
   .proj .tag {
     font-size: 0.70rem; letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--accent3); margin-bottom: 10px; font-weight: 700;
   }
   .proj h3 { font-size: 1.18rem; margin-bottom: 8px; font-weight: 700; }
-  .proj .stack {
-    font-size: 0.80rem; color: var(--accent2); margin-bottom: 12px;
-    font-weight: 500;
-  }
+  .proj .stack { font-size: 0.80rem; color: var(--accent2); margin-bottom: 12px; font-weight: 500; }
   .proj p { color: var(--muted); font-size: 0.93rem; flex: 1; }
-  .proj .when {
-    font-size: 0.76rem; color: var(--muted); margin-top: 14px;
-    opacity: 0.8;
-  }
-  .proj .open-hint {
-    margin-top: 18px;
-    font-size: 0.80rem;
-    color: var(--accent2);
-    opacity: 0.75;
-    transition: 0.25s;
-    font-weight: 500;
-  }
-  a.proj-link:hover .proj .open-hint {
-    opacity: 1;
-    transform: translateX(5px);
-  }
+  .proj .when { font-size: 0.76rem; color: var(--muted); margin-top: 14px; opacity: 0.8; }
+  .proj .open-hint { margin-top: 18px; font-size: 0.80rem; color: var(--accent2); opacity: 0.75; transition: 0.25s; font-weight: 500; }
+  a.proj-link:hover .proj .open-hint { opacity: 1; transform: translateX(5px); }
 
   .skills-grid {
     display: grid;
@@ -369,289 +412,131 @@
     color: var(--accent2); margin-bottom: 18px;
   }
   .skill-row { margin-bottom: 14px; }
-  .skill-row .top {
-    display: flex; justify-content: space-between;
-    font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px;
-  }
-  .bar {
-    height: 7px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .bar > span {
-    display: block; height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    border-radius: 999px;
-    animation: fillBar 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
+  .skill-row .top { display: flex; justify-content: space-between; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; }
+  .bar { height: 7px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 999px; animation: fillBar 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
   @keyframes fillBar { from { width: 0; } }
-  .w95 { width: 95%; } .w92 { width: 92%; } .w90 { width: 90%; }
-  .w88 { width: 88%; } .w85 { width: 85%; } .w82 { width: 82%; }
-  .w80 { width: 80%; } .w94 { width: 94%; }
+  .w95 { width: 95%; } .w92 { width: 92%; } .w90 { width: 90%; } .w88 { width: 88%; } .w85 { width: 85%; } .w82 { width: 82%; } .w80 { width: 80%; } .w94 { width: 94%; }
 
   .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 16px; border-radius: 999px;
-    background: var(--panel); border: 1px solid var(--line);
-    font-size: 0.84rem; transition: 0.25s;
-  }
-  .badge:hover {
-    border-color: var(--accent3);
-    box-shadow: 0 0 24px rgba(244,114,182,0.3);
-    transform: translateY(-2px);
-  }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 0.84rem; transition: 0.25s; }
+  .badge:hover { border-color: var(--accent3); box-shadow: 0 0 24px rgba(244,114,182,0.3); transform: translateY(-2px); }
 
   .edu { padding: 30px; }
   .edu h3 { font-size: 1.18rem; font-weight: 700; }
-  .edu .date {
-    color: var(--accent2); font-size: 0.86rem; margin: 8px 0 12px;
-  }
+  .edu .date { color: var(--accent2); font-size: 0.86rem; margin: 8px 0 12px; }
   .edu ul { padding-left: 20px; }
-  .edu li {
-    color: #cbd5e1; margin-bottom: 7px; font-size: 0.94rem;
-  }
+  .edu li { color: #cbd5e1; margin-bottom: 7px; font-size: 0.94rem; }
 
-  footer {
-    padding: 56px 0;
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.84rem;
-    border-top: 1px solid var(--line);
-    position: relative; z-index: 2;
-  }
+  footer { padding: 56px 0; text-align: center; color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--line); position: relative; z-index: 2; }
   footer a { color: var(--accent2); }
   footer a:hover { text-decoration: underline; }
 
-  @media (max-width: 640px) {
-    section { padding: 76px 0; }
-    .wrap { padding: 0 20px; }
-    h1.hero-title { font-size: 2.6rem; }
-    .neural-bg { opacity: 0.35; }
-  }
+  @media (max-width: 900px) { .coder-wrap { display: none; } }
+  @media (max-width: 640px) { section { padding: 76px 0; } .wrap { padding: 0 20px; } h1.hero-title { font-size: 2.6rem; } .neural-bg { opacity: 0.3; } }
 </style>
 </head>
 <body>
 
-<!-- ===== 배경 그림 레이어 ===== -->
+<!-- ===== 배경 그림 + 애니메이션 레이어 ===== -->
 <div class="bg-layer" aria-hidden="true">
   <div class="aurora"></div>
   <div class="grid-bg"></div>
-  <div class="diagonal-lines"></div>
 
-  <!-- 뉴럴 네트워크 SVG 일러스트 -->
+  <!-- 뉴럴 네트워크 SVG -->
   <svg class="neural-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <!-- 연결선 -->
     <g class="edge">
-      <line x1="140" y1="180" x2="360" y2="260" />
-      <line x1="360" y1="260" x2="560" y2="180" />
-      <line x1="560" y1="180" x2="780" y2="280" />
-      <line x1="780" y1="280" x2="1000" y2="190" />
+      <line x1="140" y1="180" x2="360" y2="260" /><line x1="360" y1="260" x2="560" y2="180" />
+      <line x1="560" y1="180" x2="780" y2="280" /><line x1="780" y1="280" x2="1000" y2="190" />
       <line x1="1000" y1="190" x2="1240" y2="270" />
-
-      <line x1="180" y1="520" x2="400" y2="440" />
-      <line x1="400" y1="440" x2="620" y2="520" />
-      <line x1="620" y1="520" x2="840" y2="430" />
-      <line x1="840" y1="430" x2="1080" y2="520" />
+      <line x1="180" y1="520" x2="400" y2="440" /><line x1="400" y1="440" x2="620" y2="520" />
+      <line x1="620" y1="520" x2="840" y2="430" /><line x1="840" y1="430" x2="1080" y2="520" />
       <line x1="1080" y1="520" x2="1300" y2="440" />
-
-      <line x1="260" y1="720" x2="480" y2="640" />
-      <line x1="480" y1="640" x2="700" y2="730" />
-      <line x1="700" y1="730" x2="920" y2="640" />
-      <line x1="920" y1="640" x2="1160" y2="720" />
-
-      <!-- 레이어 간 연결 -->
-      <line x1="360" y1="260" x2="400" y2="440" />
-      <line x1="560" y1="180" x2="620" y2="520" />
-      <line x1="780" y1="280" x2="840" y2="430" />
-      <line x1="1000" y1="190" x2="1080" y2="520" />
-      <line x1="400" y1="440" x2="480" y2="640" />
-      <line x1="620" y1="520" x2="700" y2="730" />
-      <line x1="840" y1="430" x2="920" y2="640" />
-      <line x1="1080" y1="520" x2="1160" y2="720" />
+      <line x1="260" y1="720" x2="480" y2="640" /><line x1="480" y1="640" x2="700" y2="730" />
+      <line x1="700" y1="730" x2="920" y2="640" /><line x1="920" y1="640" x2="1160" y2="720" />
+      <line x1="360" y1="260" x2="400" y2="440" /><line x1="560" y1="180" x2="620" y2="520" />
+      <line x1="780" y1="280" x2="840" y2="430" /><line x1="1000" y1="190" x2="1080" y2="520" />
+      <line x1="400" y1="440" x2="480" y2="640" /><line x1="620" y1="520" x2="700" y2="730" />
+      <line x1="840" y1="430" x2="920" y2="640" /><line x1="1080" y1="520" x2="1160" y2="720" />
     </g>
-
     <g class="edge pink">
-      <line x1="140" y1="180" x2="400" y2="440" />
-      <line x1="560" y1="180" x2="840" y2="430" />
-      <line x1="1000" y1="190" x2="1160" y2="720" />
-      <line x1="180" y1="520" x2="360" y2="260" />
-      <line x1="620" y1="520" x2="1000" y2="190" />
-      <line x1="260" y1="720" x2="620" y2="520" />
+      <line x1="140" y1="180" x2="400" y2="440" /><line x1="560" y1="180" x2="840" y2="430" />
+      <line x1="1000" y1="190" x2="1160" y2="720" /><line x1="180" y1="520" x2="360" y2="260" />
+      <line x1="620" y1="520" x2="1000" y2="190" /><line x1="260" y1="720" x2="620" y2="520" />
     </g>
-
-    <!-- 흐르는 펄스 -->
     <g class="pulse">
-      <line x1="140" y1="180" x2="360" y2="260" />
-      <line x1="780" y1="280" x2="1000" y2="190" />
-      <line x1="400" y1="440" x2="620" y2="520" />
-      <line x1="840" y1="430" x2="1080" y2="520" />
+      <line x1="140" y1="180" x2="360" y2="260" /><line x1="780" y1="280" x2="1000" y2="190" />
+      <line x1="400" y1="440" x2="620" y2="520" /><line x1="840" y1="430" x2="1080" y2="520" />
       <line x1="480" y1="640" x2="700" y2="730" />
     </g>
-
-    <!-- 노드 -->
     <g class="node">
-      <circle cx="140" cy="180" r="5" />
-      <circle cx="360" cy="260" r="6" />
-      <circle cx="560" cy="180" r="5" />
-      <circle cx="780" cy="280" r="6" />
-      <circle cx="1000" cy="190" r="5" />
-      <circle cx="1240" cy="270" r="6" />
-      <circle cx="180" cy="520" r="5" />
-      <circle cx="400" cy="440" r="6" />
-      <circle cx="620" cy="520" r="5" />
-      <circle cx="840" cy="430" r="6" />
-      <circle cx="1080" cy="520" r="5" />
-      <circle cx="1300" cy="440" r="6" />
-      <circle cx="260" cy="720" r="5" />
-      <circle cx="480" cy="640" r="6" />
-      <circle cx="700" cy="730" r="5" />
-      <circle cx="920" cy="640" r="6" />
-      <circle cx="1160" cy="720" r="5" />
+      <circle cx="140" cy="180" r="5" /><circle cx="360" cy="260" r="6" /><circle cx="560" cy="180" r="5" />
+      <circle cx="780" cy="280" r="6" /><circle cx="1000" cy="190" r="5" /><circle cx="1240" cy="270" r="6" />
+      <circle cx="180" cy="520" r="5" /><circle cx="400" cy="440" r="6" /><circle cx="620" cy="520" r="5" />
+      <circle cx="840" cy="430" r="6" /><circle cx="1080" cy="520" r="5" /><circle cx="1300" cy="440" r="6" />
+      <circle cx="260" cy="720" r="5" /><circle cx="480" cy="640" r="6" /><circle cx="700" cy="730" r="5" />
+      <circle cx="920" cy="640" r="6" /><circle cx="1160" cy="720" r="5" />
     </g>
-
     <g class="node pink">
-      <circle cx="260" cy="300" r="4" />
-      <circle cx="700" cy="340" r="4" />
-      <circle cx="1120" cy="360" r="4" />
-      <circle cx="520" cy="760" r="4" />
-      <circle cx="1020" cy="780" r="4" />
+      <circle cx="260" cy="300" r="4" /><circle cx="700" cy="340" r="4" /><circle cx="1120" cy="360" r="4" />
+      <circle cx="520" cy="760" r="4" /><circle cx="1020" cy="780" r="4" />
     </g>
-
     <g class="node purple">
-      <circle cx="460" cy="120" r="4" />
-      <circle cx="900" cy="120" r="4" />
-      <circle cx="1320" cy="600" r="4" />
-      <circle cx="120" cy="700" r="4" />
+      <circle cx="460" cy="120" r="4" /><circle cx="900" cy="120" r="4" />
+      <circle cx="1320" cy="600" r="4" /><circle cx="120" cy="700" r="4" />
     </g>
   </svg>
 
-  <!-- 글로우 오브 -->
-  <div class="orb a"></div>
-  <div class="orb b"></div>
-  <div class="orb c"></div>
-</div>
+  <!-- 코딩하는 사람 일러스트 (SVG + 애니메이션) -->
+  <div class="coder-wrap">
+    <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
+      <!-- 책상 -->
+      <rect x="40" y="300" width="440" height="14" rx="6" fill="#0e1726" stroke="#1b2a41"/>
+      <rect x="70" y="314" width="14" height="80" fill="#0e1726"/>
+      <rect x="436" y="314" width="14" height="80" fill="#0e1726"/>
 
-<nav>
-  <div class="brand"><span class="dot"></span> Ardiansyah</div>
-  <a class="link" href="#about">About</a>
-  <a class="link" href="#experience">Experience</a>
-  <a class="link" href="#projects">Projects</a>
-  <a class="link" href="#skills">Skills</a>
-  <a class="link" href="#badges">Achievements</a>
-  <a class="link" href="#education">Education</a>
-</nav>
+      <!-- 노트북 화면 (기울어진) -->
+      <g transform="translate(210 150) rotate(-6)">
+        <rect x="0" y="0" width="210" height="140" rx="10" fill="#07101c" stroke="#22d3ee" stroke-width="2"/>
+        <!-- 화면 안 코드 라인 -->
+        <line class="code-line" x1="20" y1="26" x2="150" y2="26"/>
+        <line class="code-line delay1" x1="20" y1="48" x2="120" y2="48"/>
+        <line class="code-line delay2" x1="20" y1="70" x2="170" y2="70"/>
+        <line class="code-line delay3" x1="20" y1="92" x2="100" y2="92"/>
+        <line class="code-line delay1" x1="20" y1="114" x2="140" y2="114"/>
+        <!-- 커서 깜빡임 -->
+        <rect x="146" y="108" width="8" height="12" fill="#67e8f9">
+          <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+        </rect>
+      </g>
 
-<div class="wrap">
-  <header class="hero">
-    <div class="eyebrow"><span class="dot"></span> Available for AI / NLP roles</div>
-    <h1 class="hero-title">Ardiansyah<br/>Putra</h1>
-    <div class="role">AI Engineer · Conversational AI &amp; NLP · Indonesian NLP Specialist</div>
-    <p class="tagline">
-      Building conversational AI and NLP solutions for Indonesian-language applications —
-      from chatbot engines to enterprise onboarding agents and RAG systems.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="mailto:davidhong12025@gmail.com">📧 Email Me</a>
-      <a class="btn btn-ghost" href="https://github.com/davidhong12025-stack" target="_blank">🐙 GitHub Profile</a>
-      <a class="btn btn-ghost" href="tel:+6285659250324">📱 +62 856 592 50324</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="num">2</div><div class="lab">AI Roles</div></div>
-      <div class="stat"><div class="num">2</div><div class="lab">Core Projects</div></div>
-      <div class="stat"><div class="num">5</div><div class="lab">GitHub Badges</div></div>
-      <div class="stat"><div class="num">3</div><div class="lab">Years Experience</div></div>
-    </div>
-  </header>
+      <!-- 노트북 키보드 베이스 -->
+      <path d="M180 292 L430 292 L450 312 L160 312 Z" fill="#0b1422" stroke="#1b2a41"/>
 
-  <section id="about">
-    <div class="sec-label"><span class="num">01</span> About <span class="line"></span></div>
-    <h2 class="sec-title">Turning language into <span class="grad">intelligent systems</span></h2>
-    <p class="about-text">
-      AI Engineer with hands-on experience building conversational AI and NLP solutions
-      for Indonesian-language applications. Skilled in developing chatbot engines,
-      designing dialogue flows, and deploying AI agents for enterprise onboarding.
-      Experienced in delivering practical AI solutions across startup environments,
-      with active open-source contributions on GitHub.
-    </p>
-    <div class="about-links">
-      <a class="pill" href="https://github.com/davidhong12025-stack" target="_blank">🐙 GitHub Profile</a>
-      <a class="pill" href="mailto:davidhong12025@gmail.com">📧 davidhong12025@gmail.com</a>
-      <a class="pill" href="tel:+6285659250324">📱 +62 856 592 50324</a>
-    </div>
-  </section>
+      <!-- 사람 몸통 (어두운 실루엣) -->
+      <path d="M120 300 C120 210 170 180 215 180 C260 180 310 210 310 300 Z" fill="#0b1422" stroke="#1b2a41"/>
+      <!-- 머리 -->
+      <circle cx="215" cy="140" r="42" fill="#0b1422" stroke="#1b2a41"/>
+      <!-- 귀 -->
+      <circle cx="173" cy="145" r="8" fill="#0b1422"/>
+      <!-- 안경/눈 반사광 -->
+      <rect x="195" y="132" width="18" height="10" rx="4" fill="#22d3ee" opacity="0.7"/>
+      <rect x="220" y="132" width="18" height="10" rx="4" fill="#22d3ee" opacity="0.7"/>
+      <!-- 머리카락 -->
+      <path d="M175 125 C185 95 245 92 258 122 C240 108 195 108 175 125 Z" fill="#111c30"/>
 
-  <section id="experience">
-    <div class="sec-label"><span class="num">02</span> Experience <span class="line"></span></div>
-    <h2 class="sec-title">Where I've <span class="grad">shipped AI</span></h2>
-    <div class="timeline">
-      <div class="glass exp-card">
-        <div class="top">
-          <div><h3>AI Engineer</h3><div class="company">Kulu</div></div>
-          <div class="date">January 2025 – October 2026 · Indonesia</div>
-        </div>
-        <ul>
-          <li>Built enterprise onboarding conversational processes using AI voice and chat agents.</li>
-          <li>Designed and implemented dialogue flows to automate user onboarding for SaaS clients.</li>
-          <li>Worked on screen-aware AI agent capabilities to enhance interactive onboarding experiences.</li>
-          <li>Developed <strong>orbit-backend</strong>, an issue-tracking backend API for Jira integration (TypeScript/Node.js).</li>
-        </ul>
-      </div>
-      <div class="glass exp-card">
-        <div class="top">
-          <div><h3>AI Engineer</h3><div class="company">Kata.ai</div></div>
-          <div class="date">February 2024 – November 2024 · Indonesia</div>
-        </div>
-        <ul>
-          <li>Developed an Indonesian-language chatbot engine, improving natural language understanding for local conversational contexts.</li>
-          <li>Built and optimized NLP pipelines to support intent recognition and response generation in Bahasa Indonesia.</li>
-          <li>Collaborated with product and engineering teams to integrate the chatbot engine into client-facing platforms.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+      <!-- 양팔과 타이핑하는 손 -->
+      <path d="M170 230 C150 250 160 285 190 295" stroke="#1b2a41" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M260 230 C280 250 270 285 245 295" stroke="#1b2a41" stroke-width="16" fill="none" stroke-linecap="round"/>
 
-  <section id="projects">
-    <div class="sec-label"><span class="num">03</span> Selected Work <span class="line"></span></div>
-    <h2 class="sec-title">Projects I've <span class="grad">built</span></h2>
-    <div class="projects">
+      <g class="typing-hand">
+        <circle cx="195" cy="298" r="10" fill="#22d3ee" opacity="0.85"/>
+      </g>
+      <g class="typing-hand" style="animation-delay:.3s">
+        <circle cx="245" cy="298" r="10" fill="#a78bfa" opacity="0.85"/>
+      </g>
 
-      <a class="proj-link" href="https://github.com/davidhong12025-stack?tab=repositories&q=rag" target="_blank">
-        <div class="glass proj">
-          <div class="tag">Enterprise NLP</div>
-          <h3>Indonesian RAG Document Q&amp;A</h3>
-          <div class="stack">Python · LangChain · ChromaDB · FastAPI</div>
-          <p>Retrieval-augmented question answering over Indonesian-language documents with citation-backed responses.</p>
-          <div class="when">Built during Kata.ai tenure (2024)</div>
-          <div class="open-hint">Open repository ↗</div>
-        </div>
-      </a>
-
-      <a class="proj-link" href="https://github.com/davidhong12025-stack?tab=repositories&q=llm" target="_blank">
-        <div class="glass proj">
-          <div class="tag">Model R&amp;D</div>
-          <h3>Indonesian LLM Fine-tuning Demo</h3>
-          <div class="stack">PyTorch · Hugging Face · LoRA · Streamlit</div>
-          <p>Domain-adapted Indonesian LLM with a web demo UI for customer-service style conversations.</p>
-          <div class="when">Personal R&amp;D · 2024–2025</div>
-          <div class="open-hint">Open repository ↗</div>
-        </div>
-      </a>
-
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="sec-label"><span class="num">04</span> Capabilities <span class="line"></span></div>
-    <h2 class="sec-title">Tools &amp; <span class="grad">technologies</span></h2>
-    <div class="skills-grid">
-      <div class="glass skill-card">
-        <h4>Programming</h4>
-        <div class="skill-row"><div class="top"><span>Python</span><span>95%</span></div><div class="bar"><span class="w95"></span></div></div>
-        <div class="skill-row"><div class="top"><span>TypeScript</span><span>85%</span></div><div class="bar"><span class="w85"></span></div></div>
-        <div class="skill-row"><div class="top"><span>SQL</span><span>80%</span></div><div class="bar"><span class="w80"></span></div></div>
-      </div>
-      <div class="glass skill-card">
-        <h4>AI &amp; NLP</h4>
-        <
+      <!-- 타이핑 효과 파티클 -->
+      <circle cx="220" cy="316" r="2.5" fill="#67e8f9">
+        <animate attributeName="cy" values="316;250" dur="1.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0" dur="1.6s
