@@ -13,72 +13,214 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent2: #a78bfa;
+      --accent3: #f472b6;
       --border: #334155;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-    header { padding: 80px 0 60px; border-bottom: 1px solid var(--border); position: relative; }
-    h1 { font-size: 2.8rem; letter-spacing: -0.02em; background: linear-gradient(90deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .role { color: var(--accent); font-size: 1.25rem; margin-top: 8px; font-weight: 600; }
-    .tagline { color: var(--muted); margin-top: 16px; max-width: 680px; font-size: 1.05rem; }
-    .contact-links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+    /* Aurora background animation */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -50%;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(56,189,248,0.18), transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(167,139,250,0.16), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(244,114,182,0.14), transparent 45%);
+      animation: aurora 18s ease-in-out infinite alternate;
+      z-index: -1;
+      pointer-events: none;
+    }
+    @keyframes aurora {
+      0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+      50%  { transform: translate(-3%, 2%) rotate(4deg) scale(1.08); }
+      100% { transform: translate(3%, -2%) rotate(-3deg) scale(1.04); }
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* Header */
+    header { padding: 90px 0 70px; border-bottom: 1px solid var(--border); }
+    h1 {
+      font-size: 3rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff, var(--accent), var(--accent2), #fff);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 6s linear infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+    .role {
+      color: var(--accent);
+      font-size: 1.3rem;
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.8rem;
+    }
+    .role .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2rem;
+      background: var(--accent);
+      margin-left: 3px;
+      animation: blink 1s step-end infinite;
+      vertical-align: middle;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .tagline { color: var(--muted); margin-top: 16px; max-width: 700px; font-size: 1.06rem; }
+    .contact-links { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
     .contact-links a {
       color: var(--text); text-decoration: none; font-size: 0.92rem;
-      background: var(--card); padding: 8px 14px; border-radius: 999px;
-      border: 1px solid var(--border); transition: all 0.2s;
+      background: var(--card); padding: 9px 16px; border-radius: 999px;
+      border: 1px solid var(--border); transition: all 0.25s ease;
     }
-    .contact-links a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
-    h2 { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .contact-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(56,189,248,0.25);
+    }
+
+    /* Stats counter */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px; margin-top: 40px;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .stat:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .stat .num { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .stat .label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    h2 {
+      font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted); margin-bottom: 30px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
     .card {
       background: var(--card); border-radius: 14px; padding: 24px;
-      border: 1px solid var(--border); transition: all 0.2s;
+      border: 1px solid var(--border);
+      transition: transform 0.3s cubic-bezier(.2,.8,.2,1), border-color 0.3s, box-shadow 0.3s, background 0.3s;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
-    .card:hover { background: var(--card-hover); border-color: var(--accent); transform: translateY(-2px); }
+    .card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35), 0 0 0 1px rgba(56,189,248,0.15);
+    }
     .card h3 { font-size: 1.12rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .card .meta { color: var(--accent); font-size: 0.88rem; margin-bottom: 12px; font-weight: 500; }
     .card .stack { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
     .card ul { padding-left: 18px; }
     .card li { margin-bottom: 6px; color: var(--text); font-size: 0.95rem; }
     .card p { color: var(--muted); font-size: 0.95rem; }
-    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .skill-group { background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid var(--border); }
-    .skill-group h4 { color: var(--accent2); font-size: 0.95rem; margin-bottom: 8px; }
-    .skill-group p { color: var(--muted); font-size: 0.9rem; }
-    .badge-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .badge {
-      background: rgba(56, 189, 248, 0.1); color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 10px; border-radius: 999px; font-size: 0.82rem;
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.2,1);
     }
-    footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
-    @media (max-width: 600px) { h1 { font-size: 2rem; } header { padding: 50px 0 40px; } }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Skills with progress bars */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .skill-group {
+      background: var(--card); padding: 22px; border-radius: 14px;
+      border: 1px solid var(--border);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .skill-group:hover { transform: translateY(-3px); border-color: var(--accent2); }
+    .skill-group h4 { color: var(--accent2); font-size: 0.95rem; margin-bottom: 14px; }
+    .skill-row { margin-bottom: 12px; }
+    .skill-row .top { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+    .bar { height: 7px; background: #0f172a; border-radius: 999px; overflow: hidden; }
+    .bar > span {
+      display: block; height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 999px;
+      transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+    }
+
+    /* Badges */
+    .badge-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .badge {
+      background: rgba(56,189,248,0.1); color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.3);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem;
+      opacity: 0; transform: scale(0.6) translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.2,1.4,.4,1), box-shadow 0.25s;
+    }
+    .badge.visible { opacity: 1; transform: scale(1) translateY(0); }
+    .badge:hover { box-shadow: 0 0 16px rgba(56,189,248,0.45); border-color: var(--accent); }
+
+    /* Back to top */
+    #toTop {
+      position: fixed; right: 24px; bottom: 24px;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--accent); font-size: 1.2rem; cursor: pointer;
+      display: grid; place-items: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 10;
+    }
+    #toTop.show { opacity: 1; pointer-events: auto; }
+    #toTop:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+    footer { padding: 44px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2.1rem; }
+      header { padding: 56px 0 46px; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Ardiansyah Putra</h1>
-      <div class="role">🤖 AI Engineer</div>
-      <p class="tagline">
+      <h1 class="reveal">Ardiansyah Putra</h1>
+      <div class="role reveal">
+        <span id="typed"></span><span class="cursor"></span>
+      </div>
+      <p class="tagline reveal">
         Building conversational AI and NLP solutions for Indonesian-language applications —
         from chatbot engines to enterprise onboarding agents and RAG systems.
       </p>
-      <div class="contact-links">
+      <div class="contact-links reveal">
         <a href="mailto:davidhong12025@gmail.com">📧 davidhong12025@gmail.com</a>
         <a href="tel:+6285659250324">📱 +62 856 592 50324</a>
         <a href="https://github.com/davidhong12025-stack" target="_blank">🐙 GitHub</a>
       </div>
+
+      <div class="stats reveal">
+        <div class="stat"><div class="num" data-count="2">0</div><div class="label">AI Roles</div></div>
+        <div class="stat"><div class="num" data-count="4">0</div><div class="label">Core Projects</div></div>
+        <div class="stat"><div class="num" data-count="5">0</div><div class="label">GitHub Badges</div></div>
+        <div class="stat"><div class="num" data-count="3">0</div><div class="label">Years Experience</div></div>
+      </div>
     </header>
 
-    <section>
+    <section class="reveal">
       <h2>👤 About</h2>
       <p>
         AI Engineer with hands-on experience building conversational AI and NLP solutions
@@ -89,20 +231,20 @@
       </p>
     </section>
 
-    <section>
+    <section class="reveal">
       <h2>💼 Experience</h2>
       <div class="grid">
-        <div class="card">
+        <div class="card reveal">
           <h3>🚀 AI Engineer — Kulu</h3>
           <div class="meta">January 2025 – October 2026 · Indonesia</div>
           <ul>
             <li>Built enterprise onboarding conversational processes using AI voice and chat agents.</li>
             <li>Designed and implemented dialogue flows to automate user onboarding for SaaS clients.</li>
             <li>Worked on screen-aware AI agent capabilities to enhance interactive onboarding experiences.</li>
-            <li>Developed orbit-backend, an issue-tracking backend API for Jira integration (TypeScript/Node.js), used internally for onboarding workflow automation.</li>
+            <li>Developed <strong>orbit-backend</strong>, an issue-tracking backend API for Jira integration (TypeScript/Node.js), used internally for onboarding workflow automation.</li>
           </ul>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <h3>💬 AI Engineer — Kata.ai</h3>
           <div class="meta">February 2024 – November 2024 · Indonesia</div>
           <ul>
@@ -114,28 +256,28 @@
       </div>
     </section>
 
-    <section>
+    <section class="reveal">
       <h2>🛠️ Projects</h2>
       <div class="grid">
-        <div class="card">
+        <div class="card reveal">
           <h3>📚 Indonesian RAG Document Q&amp;A</h3>
           <div class="stack">Python · LangChain · ChromaDB · FastAPI</div>
           <div class="meta">Built during Kata.ai tenure (2024) · Enterprise NLP prototype</div>
           <p>Retrieval-augmented question answering over Indonesian-language documents with citation-backed responses.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <h3>🤖 Indonesian Conversational Agent</h3>
           <div class="stack">Python · LangChain · Function Calling</div>
           <div class="meta">Built during Kulu tenure (2025) · Onboarding dialogue system</div>
           <p>Multi-turn dialogue agent with tool calling, handling Indonesian and local-language mixed input.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <h3>🧠 Indonesian LLM Fine-tuning Demo</h3>
           <div class="stack">PyTorch · Hugging Face · LoRA · Streamlit</div>
           <div class="meta">Personal R&amp;D · 2024–2025</div>
           <p>Domain-adapted Indonesian LLM with a web demo UI for customer-service style conversations.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <h3>📋 Orbit Backend (Issue Tracking API)</h3>
           <div class="stack">TypeScript · Node.js · REST API</div>
           <div class="meta">Built during Kulu tenure (2025) · Open-source</div>
@@ -144,27 +286,35 @@
       </div>
     </section>
 
-    <section>
+    <section class="reveal">
       <h2>⚡ Skills</h2>
       <div class="skills">
-        <div class="skill-group">
+        <div class="skill-group reveal">
           <h4>💻 Programming</h4>
-          <p>Python, TypeScript, SQL, Go (basic)</p>
+          <div class="skill-row"><div class="top"><span>Python</span><span>95%</span></div><div class="bar"><span data-width="95"></span></div></div>
+          <div class="skill-row"><div class="top"><span>TypeScript</span><span>85%</span></div><div class="bar"><span data-width="85"></span></div></div>
+          <div class="skill-row"><div class="top"><span>SQL</span><span>80%</span></div><div class="bar"><span data-width="80"></span></div></div>
         </div>
-        <div class="skill-group">
+        <div class="skill-group reveal">
           <h4>🧠 AI &amp; NLP</h4>
-          <p>LLM API integration, RAG, AI agent development, chatbot development, Indonesian-language NLP</p>
+          <div class="skill-row"><div class="top"><span>LLM API Integration</span><span>92%</span></div><div class="bar"><span data-width="92"></span></div></div>
+          <div class="skill-row"><div class="top"><span>RAG</span><span>88%</span></div><div class="bar"><span data-width="88"></span></div></div>
+          <div class="skill-row"><div class="top"><span>AI Agents</span><span>90%</span></div><div class="bar"><span data-width="90"></span></div></div>
+          <div class="skill-row"><div class="top"><span>Indonesian NLP</span><span>94%</span></div><div class="bar"><span data-width="94"></span></div></div>
         </div>
-        <div class="skill-group">
+        <div class="skill-group reveal">
           <h4>🔧 Frameworks &amp; Tools</h4>
-          <p>PyTorch, Hugging Face Transformers, LangChain, Docker, Git, FastAPI</p>
+          <div class="skill-row"><div class="top"><span>PyTorch</span><span>82%</span></div><div class="bar"><span data-width="82"></span></div></div>
+          <div class="skill-row"><div class="top"><span>Hugging Face</span><span>88%</span></div><div class="bar"><span data-width="88"></span></div></div>
+          <div class="skill-row"><div class="top"><span>LangChain</span><span>90%</span></div><div class="bar"><span data-width="90"></span></div></div>
+          <div class="skill-row"><div class="top"><span>Docker / Git</span><span>85%</span></div><div class="bar"><span data-width="85"></span></div></div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section class="reveal">
       <h2>🏆 GitHub Achievements &amp; Open Source</h2>
-      <div class="card">
+      <div class="card reveal">
         <p>Active contributor on GitHub (<a href="https://github.com/davidhong12025-stack" style="color:var(--accent)">davidhong12025-stack</a>) with multiple community badges earned through open-source collaboration and PR workflows.</p>
         <div class="badge-list">
           <span class="badge">🐱 Starstruck</span>
@@ -176,9 +326,9 @@
       </div>
     </section>
 
-    <section>
+    <section class="reveal">
       <h2>🎓 Education</h2>
-      <div class="card">
+      <div class="card reveal">
         <h3>Bachelor of Computer Science — Binus University</h3>
         <div class="meta">Graduated: September 2023</div>
         <ul>
@@ -192,5 +342,95 @@
       © 2026 Ardiansyah Putra · Built with ❤️ for Indonesian AI
     </footer>
   </div>
+
+  <button id="toTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // 1. Typing effect for role
+    const roles = ["AI Engineer", "Conversational AI & NLP", "Indonesian NLP Specialist", "AI Agent Developer"];
+    const typedEl = document.getElementById("typed");
+    let roleIdx = 0, charIdx = 0, deleting = false;
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        charIdx++;
+        typedEl.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1500);
+          return;
+        }
+      } else {
+        charIdx--;
+        typedEl.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 45 : 85);
+    }
+    typeLoop();
+
+    // 2. Reveal on scroll + progress bars + badges + counter
+    const revealEls = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+
+          // progress bars
+          entry.target.querySelectorAll(".bar > span").forEach(bar => {
+            bar.style.width = bar.dataset.width + "%";
+          });
+
+          // badges staggered
+          entry.target.querySelectorAll(".badge").forEach((b, i) => {
+            setTimeout(() => b.classList.add("visible"), 120 * i);
+          });
+
+          // counters
+          entry.target.querySelectorAll(".num[data-count]").forEach(el => {
+            if (el.dataset.done) return;
+            el.dataset.done = "1";
+            const target = +el.dataset.count;
+            let cur = 0;
+            const step = Math.max(1, Math.round(target / 30));
+            const timer = setInterval(() => {
+              cur += step;
+              if (cur >= target) { cur = target; clearInterval(timer); }
+              el.textContent = cur;
+            }, 40);
+          });
+
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealEls.forEach(el => io.observe(el));
+
+    // 3. 3D tilt on cards
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const rx = ((y / r.height) - 0.5) * -8;
+        const ry = ((x / r.width) - 0.5) * 8;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    // 4. Back to top button
+    const toTop = document.getElementById("toTop");
+    window.addEventListener("scroll", () => {
+      toTop.classList.toggle("show", window.scrollY > 400);
+    });
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  </script>
 </body>
 </html>
