@@ -91,16 +91,22 @@
   .exp-card ul { padding-left: 20px; margin-top: 10px; }
   .exp-card li { color: #cbd5e1; margin-bottom: 6px; font-size: 0.94rem; }
   .exp-card .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* 프로젝트 카드 전체 클릭 연결 */
   .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-  .proj { padding: 26px; display: flex; flex-direction: column; }
+  a.proj-link { display: flex; text-decoration: none; color: inherit; }
+  .proj { padding: 26px; display: flex; flex-direction: column; width: 100%; position: relative; }
   .proj .tag { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent3); margin-bottom: 8px; font-weight: 600; }
   .proj h3 { font-size: 1.15rem; margin-bottom: 8px; }
   .proj .stack { font-size: 0.8rem; color: var(--accent2); margin-bottom: 10px; }
   .proj p { color: var(--muted); font-size: 0.92rem; flex: 1; }
   .proj .when { font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
-  .proj .links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .proj .links a { font-size: 0.8rem; padding: 7px 12px; border-radius: 999px; background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.4); color: #d8b4fe; transition: 0.25s; }
-  .proj .links a:hover { background: rgba(124,58,237,0.32); color: #fff; }
+  .proj .open-hint {
+    margin-top: 16px; font-size: 0.78rem; color: var(--accent2);
+    opacity: 0.7; transition: 0.25s;
+  }
+  a.proj-link:hover .proj .open-hint { opacity: 1; transform: translateX(4px); }
+
   .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
   .skill-card { padding: 24px; }
   .skill-card h4 { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent2); margin-bottom: 16px; }
@@ -200,53 +206,49 @@
     <h2 class="sec-title">Projects I've <span class="grad">built</span></h2>
     <div class="projects">
 
-      <div class="glass proj">
-        <div class="tag">Enterprise NLP</div>
-        <h3>Indonesian RAG Document Q&amp;A</h3>
-        <div class="stack">Python · LangChain · ChromaDB · FastAPI</div>
-        <p>Retrieval-augmented question answering over Indonesian-language documents with citation-backed responses.</p>
-        <div class="when">Built during Kata.ai tenure (2024)</div>
-        <div class="links">
-          <a href="https://github.com/davidhong12025-stack?tab=repositories&q=rag" target="_blank">📦 Repository</a>
-          <a href="mailto:davidhong12025@gmail.com?subject=RAG%20Q%26A%20Project">📧 Ask me</a>
+      <a class="proj-link" href="https://github.com/davidhong12025-stack?tab=repositories&q=rag" target="_blank">
+        <div class="glass proj">
+          <div class="tag">Enterprise NLP</div>
+          <h3>Indonesian RAG Document Q&amp;A</h3>
+          <div class="stack">Python · LangChain · ChromaDB · FastAPI</div>
+          <p>Retrieval-augmented question answering over Indonesian-language documents with citation-backed responses.</p>
+          <div class="when">Built during Kata.ai tenure (2024)</div>
+          <div class="open-hint">Open repository ↗</div>
         </div>
-      </div>
+      </a>
 
-      <div class="glass proj">
-        <div class="tag">Onboarding AI</div>
-        <h3>Indonesian Conversational Agent</h3>
-        <div class="stack">Python · LangChain · Function Calling</div>
-        <p>Multi-turn dialogue agent with tool calling, handling Indonesian and local-language mixed input.</p>
-        <div class="when">Built during Kulu tenure (2025)</div>
-        <div class="links">
-          <a href="https://github.com/davidhong12025-stack?tab=repositories&q=conversational" target="_blank">📦 Repository</a>
-          <a href="mailto:davidhong12025@gmail.com?subject=Conversational%20Agent">📧 Ask me</a>
+      <a class="proj-link" href="https://github.com/davidhong12025-stack?tab=repositories&q=conversational" target="_blank">
+        <div class="glass proj">
+          <div class="tag">Onboarding AI</div>
+          <h3>Indonesian Conversational Agent</h3>
+          <div class="stack">Python · LangChain · Function Calling</div>
+          <p>Multi-turn dialogue agent with tool calling, handling Indonesian and local-language mixed input.</p>
+          <div class="when">Built during Kulu tenure (2025)</div>
+          <div class="open-hint">Open repository ↗</div>
         </div>
-      </div>
+      </a>
 
-      <div class="glass proj">
-        <div class="tag">Model R&amp;D</div>
-        <h3>Indonesian LLM Fine-tuning Demo</h3>
-        <div class="stack">PyTorch · Hugging Face · LoRA · Streamlit</div>
-        <p>Domain-adapted Indonesian LLM with a web demo UI for customer-service style conversations.</p>
-        <div class="when">Personal R&amp;D · 2024–2025</div>
-        <div class="links">
-          <a href="https://github.com/davidhong12025-stack?tab=repositories&q=llm" target="_blank">📦 Repository</a>
-          <a href="mailto:davidhong12025@gmail.com?subject=LLM%20Fine-tuning">📧 Ask me</a>
+      <a class="proj-link" href="https://github.com/davidhong12025-stack?tab=repositories&q=llm" target="_blank">
+        <div class="glass proj">
+          <div class="tag">Model R&amp;D</div>
+          <h3>Indonesian LLM Fine-tuning Demo</h3>
+          <div class="stack">PyTorch · Hugging Face · LoRA · Streamlit</div>
+          <p>Domain-adapted Indonesian LLM with a web demo UI for customer-service style conversations.</p>
+          <div class="when">Personal R&amp;D · 2024–2025</div>
+          <div class="open-hint">Open repository ↗</div>
         </div>
-      </div>
+      </a>
 
-      <div class="glass proj">
-        <div class="tag">Open Source</div>
-        <h3>Orbit Backend (Issue Tracking API)</h3>
-        <div class="stack">TypeScript · Node.js · REST API</div>
-        <p>Issue tracking backend API inspired by Jira, working with orbit-frontend. Supports project/issue management for onboarding workflows.</p>
-        <div class="when">Built during Kulu tenure (2025)</div>
-        <div class="links">
-          <a href="https://github.com/davidhong12025-stack/orbit-backend" target="_blank">📦 orbit-backend</a>
-          <a href="https://github.com/davidhong12025-stack/orbit-frontend" target="_blank">📦 orbit-frontend</a>
+      <a class="proj-link" href="https://github.com/davidhong12025-stack/orbit-backend" target="_blank">
+        <div class="glass proj">
+          <div class="tag">Open Source</div>
+          <h3>Orbit Backend (Issue Tracking API)</h3>
+          <div class="stack">TypeScript · Node.js · REST API</div>
+          <p>Issue tracking backend API inspired by Jira, working with orbit-frontend. Supports project/issue management for onboarding workflows.</p>
+          <div class="when">Built during Kulu tenure (2025)</div>
+          <div class="open-hint">Open repository ↗</div>
         </div>
-      </div>
+      </a>
 
     </div>
   </section>
