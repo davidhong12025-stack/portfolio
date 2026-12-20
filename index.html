@@ -145,6 +145,12 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--bo
 .rv.done{opacity:1;animation:none}
 @keyframes rise{from{opacity:0;transform:translateY(40px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 
+.gh-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.ghbtn{font:600 .9rem Inter,sans-serif;color:#07101c;background:linear-gradient(90deg,var(--accent),var(--accent2));border:1px solid transparent;padding:11px 20px;border-radius:999px;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.ghbtn:hover{transform:translateY(-3px);box-shadow:var(--glow)}
+.ghbtn.alt{background:var(--card);color:var(--text);border-color:var(--border)}
+.ghbtn.alt:hover{border-color:var(--accent);color:var(--accent)}
+footer a{color:var(--accent);text-decoration:none}
 /* dock */
 #dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(120px);z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(16px);transition:transform .7s cubic-bezier(.2,.9,.2,1);max-width:calc(100vw - 20px);overflow-x:auto}
 #dock.show{transform:translateX(-50%)}
@@ -173,7 +179,7 @@ footer{padding:48px 0 110px;text-align:center;color:var(--muted);font-size:.85re
   <div class="contact">
     <a href="mailto:davidhong12025@gmail.com" data-m>📧 davidhong12025@gmail.com</a>
     <a href="tel:+6285659250324" data-m>📱 +62 856 592 50324</a>
-    <a href="https://github.com/davidhong12025-stack" target="_blank" rel="noopener" data-m>🐙 GitHub</a>
+    <a href="https://github.com/davidhong12025-stack" target="_blank" rel="noopener noreferrer" data-m>🐙 github.com/davidhong12025-stack</a>
   </div>
   <div class="stats">
     <div class="stat rv" style="--d:.05s"><div class="num" data-count="2">0</div><div class="label">AI Roles</div></div>
@@ -249,6 +255,7 @@ footer{padding:48px 0 110px;text-align:center;color:var(--muted);font-size:.85re
   <h2><b>05</b> GitHub &amp; Open Source</h2>
   <div class="card rv">
     <p>Active contributor on GitHub (<a href="https://github.com/davidhong12025-stack" target="_blank" rel="noopener" style="color:var(--accent)">davidhong12025-stack</a>) with multiple community badges earned through open-source collaboration and PR workflows.</p>
+    <div class="gh-actions"><a class="ghbtn" href="https://github.com/davidhong12025-stack" target="_blank" rel="noopener noreferrer">Open GitHub profile ↗</a><a class="ghbtn alt" href="https://github.com/davidhong12025-stack?tab=repositories" target="_blank" rel="noopener noreferrer">Repositories ↗</a><button class="ghbtn alt" id="copyGh" type="button">Copy link</button></div>
     <div class="badges">
       <span class="badge">🐱 Starstruck</span><span class="badge">🦈 Pull Shark</span><span class="badge">⚡ YOLO</span><span class="badge">🤠 Quickdraw</span><span class="badge">🧠 Galaxy Brain</span>
     </div>
@@ -267,7 +274,7 @@ footer{padding:48px 0 110px;text-align:center;color:var(--muted);font-size:.85re
   </div>
 </section>
 
-<footer>© 2026 Ardiansyah Putra · Built with ❤️ for Indonesian AI</footer>
+<footer>© 2026 Ardiansyah Putra · <a href="https://github.com/davidhong12025-stack" target="_blank" rel="noopener noreferrer">github.com/davidhong12025-stack</a> · Built with ❤️ for Indonesian AI</footer>
 </div>
 
 <nav id="dock">
@@ -402,6 +409,16 @@ if(fine){
     el.addEventListener("mouseleave",()=>{el.style.transition="transform .5s cubic-bezier(.2,1.6,.4,1)";el.style.transform="";setTimeout(()=>el.style.transition="",500)});
   });
 }
+
+/* copy GitHub link */
+const cg=$("#copyGh");
+cg.addEventListener("click",async()=>{
+  const url="https://github.com/davidhong12025-stack";let ok=false;
+  try{await navigator.clipboard.writeText(url);ok=true}catch(e){
+    try{const t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();ok=document.execCommand("copy");t.remove()}catch(_){}
+  }
+  cg.textContent=ok?"Copied ✓":url;setTimeout(()=>cg.textContent="Copy link",2200);
+});
 
 /* particles reacting to mouse */
 const cv=$("#particles"),ctx=cv.getContext("2d");let W,H;
