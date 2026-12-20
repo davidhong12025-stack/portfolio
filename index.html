@@ -6,264 +6,82 @@
   <title>Ardiansyah Putra — AI Engineer</title>
   <style>
     :root {
-      --bg: #05060a;
-      --panel: rgba(255,255,255,0.045);
-      --panel-hover: rgba(255,255,255,0.08);
-      --line: rgba(255,255,255,0.09);
-      --text: #f1f5f9;
-      --muted: #8b97a8;
-      --accent: #7c3aed;
-      --accent2: #06b6d4;
-      --accent3: #f472b6;
-      --green: #34d399;
-      --radius: 20px;
+      --bg: #05060a; --panel: rgba(255,255,255,0.045); --panel-hover: rgba(255,255,255,0.08);
+      --line: rgba(255,255,255,0.09); --text: #f1f5f9; --muted: #8b97a8;
+      --accent: #7c3aed; --accent2: #06b6d4; --accent3: #f472b6; --green: #34d399; --radius: 20px;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      line-height: 1.65;
-      cursor: none;
+      background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.65;
     }
     a { color: inherit; text-decoration: none; }
-
-    /* ---------- Scroll progress ---------- */
-    #progress {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0;
       background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
-      z-index: 999; box-shadow: 0 0 14px var(--accent);
-    }
-
-    /* ---------- Aurora background ---------- */
-    .aurora {
-      position: fixed; inset: -30%; z-index: 0; pointer-events: none;
+      z-index: 999; box-shadow: 0 0 14px var(--accent); }
+    .aurora { position: fixed; inset: -30%; z-index: 0; pointer-events: none;
       background:
         radial-gradient(600px circle at 20% 20%, rgba(124,58,237,0.22), transparent 60%),
         radial-gradient(700px circle at 80% 10%, rgba(6,182,212,0.18), transparent 60%),
         radial-gradient(800px circle at 50% 90%, rgba(244,114,182,0.15), transparent 60%);
-      animation: auroraMove 22s ease-in-out infinite alternate;
-      filter: blur(20px);
-    }
-    @keyframes auroraMove {
-      0%   { transform: translate(0,0) scale(1); }
-      50%  { transform: translate(-4%, 3%) scale(1.08); }
-      100% { transform: translate(4%, -3%) scale(1.04); }
-    }
-
-    /* ---------- Grid overlay ---------- */
-    .grid-bg {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      animation: auroraMove 22s ease-in-out infinite alternate; filter: blur(20px); }
+    @keyframes auroraMove { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-4%,3%) scale(1.08); } 100% { transform: translate(4%,-3%) scale(1.04); } }
+    .grid-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
       background-size: 60px 60px;
-      mask-image: radial-gradient(circle at 50% 40%, black 40%, transparent 85%);
-    }
-
-    /* ---------- Custom cursor ---------- */
-    .cursor-ring {
-      position: fixed; width: 38px; height: 38px; border-radius: 50%;
-      border: 1.5px solid rgba(124,58,237,0.9);
-      pointer-events: none; z-index: 1000;
-      transform: translate(-50%, -50%);
-      transition: width .25s, height .25s, background .25s, border-color .25s;
-      mix-blend-mode: screen;
-    }
-    .cursor-dot {
-      position: fixed; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--accent2); pointer-events: none; z-index: 1001;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0 12px var(--accent2);
-    }
-    @media (hover: none) {
-      body { cursor: auto; }
-      .cursor-ring, .cursor-dot { display: none; }
-    }
-
-    /* ---------- Nav ---------- */
-    nav {
-      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-      z-index: 100;
-      display: flex; align-items: center; gap: 6px;
-      padding: 8px 10px;
-      background: rgba(10,12,20,0.55);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      backdrop-filter: blur(16px);
-    }
-    nav a {
-      padding: 7px 14px; border-radius: 999px;
-      font-size: 0.78rem; color: var(--muted);
-      transition: all .25s;
-    }
+      mask-image: radial-gradient(circle at 50% 40%, black 40%, transparent 85%); }
+    nav { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 100;
+      display: flex; align-items: center; gap: 6px; padding: 8px 10px;
+      background: rgba(10,12,20,0.55); border: 1px solid var(--line); border-radius: 999px;
+      backdrop-filter: blur(16px); }
+    nav a { padding: 7px 14px; border-radius: 999px; font-size: 0.78rem; color: var(--muted); transition: all .25s; }
     nav a:hover { color: var(--text); background: rgba(255,255,255,0.07); }
-    nav .brand {
-      font-weight: 700; color: var(--text); font-size: 0.82rem;
-      padding: 7px 12px; display: flex; align-items: center; gap: 8px;
-    }
-    nav .brand .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--green); box-shadow: 0 0 10px var(--green);
-    }
+    nav .brand { font-weight: 700; color: var(--text); font-size: 0.82rem; padding: 7px 12px; display: flex; align-items: center; gap: 8px; }
+    nav .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
     @media (max-width: 760px) { nav .link { display: none; } }
-
-    /* ---------- Layout ---------- */
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column; justify-content: center;
-      position: relative; padding: 120px 0 80px;
-    }
-    .hero .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 22px;
-    }
-    .hero .eyebrow .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--green); box-shadow: 0 0 12px var(--green);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: .5; transform: scale(1.35); }
-    }
-    .hero h1 {
-      font-size: clamp(2.6rem, 7vw, 5.4rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; position: relative; padding: 120px 0 80px; }
+    .hero .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+    .hero .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.35); } }
+    .hero h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02;
       background: linear-gradient(120deg, #fff 20%, #c4b5fd 45%, #67e8f9 70%, #fff 90%);
-      background-size: 250% 100%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 8s linear infinite;
-    }
-    @keyframes shimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 250% 50%; }
-    }
-    .hero .role {
-      font-size: clamp(1rem, 2vw, 1.35rem);
-      color: var(--accent2);
-      margin-top: 20px;
-      min-height: 1.8rem;
-      font-weight: 500;
-    }
-    .hero .role .caret {
-      display: inline-block; width: 2px; height: 1.1em;
-      background: var(--accent2); margin-left: 4px;
-      vertical-align: middle;
-      animation: blink 1s step-end infinite;
-    }
+      background-size: 250% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shimmer 8s linear infinite; }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 250% 50%; } }
+    .hero .role { font-size: clamp(1rem, 2vw, 1.35rem); color: var(--accent2); margin-top: 20px; min-height: 1.8rem; font-weight: 500; }
+    .hero .role .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent2); margin-left: 4px; vertical-align: middle; animation: blink 1s step-end infinite; }
     @keyframes blink { 50% { opacity: 0; } }
-    .hero .tagline {
-      color: var(--muted); max-width: 640px;
-      margin-top: 22px; font-size: 1.05rem; line-height: 1.8;
-    }
-    .hero .cta-row {
-      margin-top: 38px; display: flex; flex-wrap: wrap; gap: 14px;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 14px 24px; border-radius: 999px;
-      font-size: 0.9rem; font-weight: 600;
-      transition: transform .25s, box-shadow .25s, background .25s;
-      will-change: transform;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #fff;
-      box-shadow: 0 10px 30px rgba(124,58,237,0.4);
-    }
+    .hero .tagline { color: var(--muted); max-width: 640px; margin-top: 22px; font-size: 1.05rem; line-height: 1.8; }
+    .hero .cta-row { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; transition: transform .25s, box-shadow .25s, background .25s; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 10px 30px rgba(124,58,237,0.4); }
     .btn-primary:hover { box-shadow: 0 16px 44px rgba(124,58,237,0.55); }
-    .btn-ghost {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      color: var(--text);
-      backdrop-filter: blur(10px);
-    }
+    .btn-ghost { background: var(--panel); border: 1px solid var(--line); color: var(--text); }
     .btn-ghost:hover { background: var(--panel-hover); border-color: rgba(255,255,255,0.25); }
-
-    /* Floating orbs */
-    .orb {
-      position: absolute; border-radius: 50%;
-      filter: blur(60px); opacity: 0.55; pointer-events: none; z-index: 0;
-    }
+    .orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.55; pointer-events: none; z-index: 0; }
     .orb.a { width: 380px; height: 380px; background: var(--accent); top: 8%; right: -80px; animation: float1 14s ease-in-out infinite; }
     .orb.b { width: 300px; height: 300px; background: var(--accent2); bottom: 10%; left: -80px; animation: float2 18s ease-in-out infinite; }
     @keyframes float1 { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-40px) scale(1.08); } }
     @keyframes float2 { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(40px) scale(1.1); } }
-
-    /* ---------- Sections ---------- */
     section { padding: 100px 0; position: relative; z-index: 2; }
-    .sec-label {
-      display: flex; align-items: center; gap: 12px;
-      font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 28px;
-    }
+    .sec-label { display: flex; align-items: center; gap: 12px; font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; }
     .sec-label .num { color: var(--accent2); font-weight: 700; }
     .sec-label .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
-    h2.sec-title {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 800; letter-spacing: -0.03em;
-      margin-bottom: 44px; line-height: 1.15;
-    }
-    h2.sec-title .grad {
-      background: linear-gradient(120deg, var(--accent2), var(--accent3));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-
-    /* Glass card */
-    .glass {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      backdrop-filter: blur(14px);
-      position: relative; overflow: hidden;
-      transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, background .35s;
-    }
-    .glass::before {
-      content: ""; position: absolute; inset: 0;
-      background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(124,58,237,0.16), transparent 45%);
-      opacity: 0; transition: opacity .35s; pointer-events: none;
-    }
-    .glass:hover::before { opacity: 1; }
+    h2.sec-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 44px; line-height: 1.15; }
+    h2.sec-title .grad { background: linear-gradient(120deg, var(--accent2), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .glass { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(14px); position: relative; overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, background .35s; }
     .glass:hover { border-color: rgba(124,58,237,0.45); background: var(--panel-hover); }
-
-    /* Stats */
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 18px; margin-top: 60px;
-    }
-    .stat {
-      padding: 24px; text-align: center;
-    }
-    .stat .num {
-      font-size: 2.4rem; font-weight: 800;
-      background: linear-gradient(120deg, var(--accent2), var(--accent3));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .stat .lab { font-size: 0.8rem; color: var(--muted); margin-top: 4px; letter-spacing: .06em; }
-
-    /* About */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 18px; margin-top: 60px; }
+    .stat { padding: 24px; text-align: center; }
+    .stat .num { font-size: 2.4rem; font-weight: 800; background: linear-gradient(120deg, var(--accent2), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat .lab { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
     .about-text { font-size: 1.08rem; color: #cbd5e1; max-width: 800px; line-height: 1.9; }
     .about-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 16px; border-radius: 999px;
-      background: var(--panel); border: 1px solid var(--line);
-      font-size: 0.84rem; color: var(--text);
-      transition: all .25s;
-    }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 0.84rem; color: var(--text); transition: all .25s; }
     .pill:hover { border-color: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(6,182,212,0.2); }
-
-    /* Experience timeline */
     .timeline { display: grid; gap: 22px; }
     .exp-card { padding: 30px; }
     .exp-card .top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
@@ -273,97 +91,46 @@
     .exp-card ul { padding-left: 20px; margin-top: 12px; }
     .exp-card li { color: #cbd5e1; margin-bottom: 7px; font-size: 0.95rem; }
     .exp-card .links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
-
-    /* Projects grid */
     .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
-    .proj { padding: 28px; display: flex; flex-direction: column; transform-style: preserve-3d; will-change: transform; }
-    .proj .tag {
-      font-size: 0.72rem; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--accent3); margin-bottom: 10px; font-weight: 600;
-    }
+    .proj { padding: 28px; display: flex; flex-direction: column; }
+    .proj .tag { font-size: 0.72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent3); margin-bottom: 10px; font-weight: 600; }
     .proj h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
     .proj .stack { font-size: 0.8rem; color: var(--accent2); margin-bottom: 12px; }
     .proj p { color: var(--muted); font-size: 0.93rem; flex: 1; }
     .proj .when { font-size: 0.78rem; color: var(--muted); margin-top: 12px; }
     .proj .links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
-    .proj .links a {
-      font-size: 0.8rem; padding: 7px 13px; border-radius: 999px;
-      background: rgba(124,58,237,0.14); border: 1px solid rgba(124,58,237,0.35);
-      color: #d8b4fe; transition: all .25s;
-    }
+    .proj .links a { font-size: 0.8rem; padding: 7px 13px; border-radius: 999px; background: rgba(124,58,237,0.14); border: 1px solid rgba(124,58,237,0.35); color: #d8b4fe; transition: all .25s; }
     .proj .links a:hover { background: rgba(124,58,237,0.3); color: #fff; }
-
-    /* Skills */
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
     .skill-card { padding: 26px; }
-    .skill-card h4 {
-      font-size: 0.85rem; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--accent2); margin-bottom: 18px;
-    }
+    .skill-card h4 { font-size: 0.85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent2); margin-bottom: 18px; }
     .skill-row { margin-bottom: 14px; }
     .skill-row .top { display: flex; justify-content: space-between; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; }
     .bar { height: 7px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; }
-    .bar > span {
-      display: block; height: 100%; width: 0;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      border-radius: 999px;
-      transition: width 1.3s cubic-bezier(.2,.8,.2,1);
-    }
-
-    /* Badges */
+    .bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 999px; transition: width 1.3s cubic-bezier(.2,.8,.2,1); }
     .badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 16px; border-radius: 999px;
-      background: var(--panel); border: 1px solid var(--line);
-      font-size: 0.84rem; color: var(--text);
-      opacity: 0; transform: translateY(12px) scale(.92);
-      transition: all .45s cubic-bezier(.2,1.4,.4,1);
-    }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 0.84rem; color: var(--text); opacity: 0; transform: translateY(12px) scale(.92); transition: all .45s cubic-bezier(.2,1.4,.4,1); }
     .badge.show { opacity: 1; transform: translateY(0) scale(1); }
     .badge:hover { border-color: var(--accent3); box-shadow: 0 0 22px rgba(244,114,182,0.3); }
-
-    /* Education */
     .edu { padding: 30px; }
     .edu h3 { font-size: 1.2rem; font-weight: 700; }
     .edu .date { color: var(--accent2); font-size: 0.86rem; margin: 6px 0 12px; }
     .edu ul { padding-left: 20px; }
     .edu li { color: #cbd5e1; margin-bottom: 6px; font-size: 0.94rem; }
-
-    /* Reveal */
     .reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* Footer */
     footer { padding: 60px 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); position: relative; z-index: 2; }
     footer a { color: var(--accent2); }
-
-    /* Back to top */
-    #toTop {
-      position: fixed; right: 24px; bottom: 24px; width: 48px; height: 48px;
-      border-radius: 50%; background: var(--panel); border: 1px solid var(--line);
-      color: var(--text); font-size: 1.1rem; cursor: pointer;
-      display: grid; place-items: center; backdrop-filter: blur(10px);
-      opacity: 0; pointer-events: none; transition: all .3s; z-index: 50;
-    }
+    #toTop { position: fixed; right: 24px; bottom: 24px; width: 48px; height: 48px; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); color: var(--text); font-size: 1.1rem; cursor: pointer; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: all .3s; z-index: 50; }
     #toTop.show { opacity: 1; pointer-events: auto; }
     #toTop:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(124,58,237,0.5); transform: translateY(-3px); }
-
-    @media (max-width: 640px) {
-      body { cursor: auto; }
-      .cursor-ring, .cursor-dot { display: none; }
-      section { padding: 72px 0; }
-      .wrap { padding: 0 18px; }
-    }
+    @media (max-width: 640px) { section { padding: 72px 0; } .wrap { padding: 0 18px; } }
   </style>
 </head>
 <body>
-
   <div id="progress"></div>
   <div class="aurora"></div>
   <div class="grid-bg"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
 
   <nav>
     <div class="brand"><span class="dot"></span> Ardiansyah</div>
@@ -375,25 +142,18 @@
   </nav>
 
   <div class="wrap">
-    <!-- HERO -->
     <header class="hero">
       <div class="orb a"></div>
       <div class="orb b"></div>
-
       <div class="eyebrow reveal"><span class="dot"></span> Available for AI / NLP roles</div>
       <h1 class="reveal">Ardiansyah<br/>Putra</h1>
       <div class="role reveal"><span id="typed"></span><span class="caret"></span></div>
-      <p class="tagline reveal">
-        Building conversational AI and NLP solutions for Indonesian-language applications —
-        from chatbot engines to enterprise onboarding agents and RAG systems.
-      </p>
-
+      <p class="tagline reveal">Building conversational AI and NLP solutions for Indonesian-language applications — from chatbot engines to enterprise onboarding agents and RAG systems.</p>
       <div class="cta-row reveal">
-        <a class="btn btn-primary magnetic" href="mailto:davidhong12025@gmail.com">📧 Email Me</a>
-        <a class="btn btn-ghost magnetic" href="https://github.com/davidhong12025-stack" target="_blank">🐙 GitHub Profile</a>
-        <a class="btn btn-ghost magnetic" href="tel:+6285659250324">📱 +62 856 592 50324</a>
+        <a class="btn btn-primary" href="mailto:davidhong12025@gmail.com">📧 Email Me</a>
+        <a class="btn btn-ghost" href="https://github.com/davidhong12025-stack" target="_blank">🐙 GitHub Profile</a>
+        <a class="btn btn-ghost" href="tel:+6285659250324">📱 +62 856 592 50324</a>
       </div>
-
       <div class="stats reveal">
         <div class="glass stat"><div class="num" data-count="2">0</div><div class="lab">AI Roles</div></div>
         <div class="glass stat"><div class="num" data-count="4">0</div><div class="lab">Core Projects</div></div>
@@ -402,17 +162,10 @@
       </div>
     </header>
 
-    <!-- ABOUT -->
     <section id="about">
       <div class="sec-label reveal"><span class="num">01</span> About <span class="line"></span></div>
       <h2 class="sec-title reveal">Turning language into <span class="grad">intelligent systems</span></h2>
-      <p class="about-text reveal">
-        AI Engineer with hands-on experience building conversational AI and NLP solutions
-        for Indonesian-language applications. Skilled in developing chatbot engines,
-        designing dialogue flows, and deploying AI agents for enterprise onboarding.
-        Experienced in delivering practical AI solutions across startup environments,
-        with active open-source contributions on GitHub.
-      </p>
+      <p class="about-text reveal">AI Engineer with hands-on experience building conversational AI and NLP solutions for Indonesian-language applications. Skilled in developing chatbot engines, designing dialogue flows, and deploying AI agents for enterprise onboarding. Experienced in delivering practical AI solutions across startup environments, with active open-source contributions on GitHub.</p>
       <div class="about-links reveal">
         <a class="pill" href="https://github.com/davidhong12025-stack" target="_blank">🐙 GitHub Profile</a>
         <a class="pill" href="mailto:davidhong12025@gmail.com">📧 davidhong12025@gmail.com</a>
@@ -420,20 +173,12 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
     <section id="experience">
       <div class="sec-label reveal"><span class="num">02</span> Experience <span class="line"></span></div>
       <h2 class="sec-title reveal">Where I've <span class="grad">shipped AI</span></h2>
-
       <div class="timeline">
         <div class="glass exp-card reveal">
-          <div class="top">
-            <div>
-              <h3>AI Engineer</h3>
-              <div class="company">Kulu</div>
-            </div>
-            <div class="date">January 2025 – October 2026 · Indonesia</div>
-          </div>
+          <div class="top"><div><h3>AI Engineer</h3><div class="company">Kulu</div></div><div class="date">January 2025 – October 2026 · Indonesia</div></div>
           <ul>
             <li>Built enterprise onboarding conversational processes using AI voice and chat agents.</li>
             <li>Designed and implemented dialogue flows to automate user onboarding for SaaS clients.</li>
@@ -445,15 +190,8 @@
             <a class="pill" href="https://github.com/davidhong12025-stack/orbit-frontend" target="_blank">📦 orbit-frontend</a>
           </div>
         </div>
-
         <div class="glass exp-card reveal">
-          <div class="top">
-            <div>
-              <h3>AI Engineer</h3>
-              <div class="company">Kata.ai</div>
-            </div>
-            <div class="date">February 2024 – November 2024 · Indonesia</div>
-          </div>
+          <div class="top"><div><h3>AI Engineer</h3><div class="company">Kata.ai</div></div><div class="date">February 2024 – November 2024 · Indonesia</div></div>
           <ul>
             <li>Developed an Indonesian-language chatbot engine, improving natural language understanding for local conversational contexts.</li>
             <li>Built and optimized NLP pipelines to support intent recognition and response generation in Bahasa Indonesia.</li>
@@ -463,67 +201,44 @@
       </div>
     </section>
 
-    <!-- PROJECTS -->
     <section id="projects">
       <div class="sec-label reveal"><span class="num">03</span> Selected Work <span class="line"></span></div>
       <h2 class="sec-title reveal">Projects I've <span class="grad">built</span></h2>
-
       <div class="projects">
         <div class="glass proj reveal">
-          <div class="tag">Enterprise NLP</div>
-          <h3>Indonesian RAG Document Q&amp;A</h3>
+          <div class="tag">Enterprise NLP</div><h3>Indonesian RAG Document Q&amp;A</h3>
           <div class="stack">Python · LangChain · ChromaDB · FastAPI</div>
           <p>Retrieval-augmented question answering over Indonesian-language documents with citation-backed responses.</p>
           <div class="when">Built during Kata.ai tenure (2024)</div>
-          <div class="links">
-            <a href="https://github.com/davidhong12025-stack?tab=repositories&q=rag" target="_blank">📦 GitHub</a>
-            <a href="mailto:davidhong12025@gmail.com?subject=RAG%20Q%26A%20Project">📧 Ask me</a>
-          </div>
+          <div class="links"><a href="https://github.com/davidhong12025-stack" target="_blank">📦 GitHub</a><a href="mailto:davidhong12025@gmail.com?subject=RAG%20Q%26A%20Project">📧 Ask me</a></div>
         </div>
-
         <div class="glass proj reveal">
-          <div class="tag">Onboarding AI</div>
-          <h3>Indonesian Conversational Agent</h3>
+          <div class="tag">Onboarding AI</div><h3>Indonesian Conversational Agent</h3>
           <div class="stack">Python · LangChain · Function Calling</div>
           <p>Multi-turn dialogue agent with tool calling, handling Indonesian and local-language mixed input.</p>
           <div class="when">Built during Kulu tenure (2025)</div>
-          <div class="links">
-            <a href="https://github.com/davidhong12025-stack?tab=repositories&q=agent" target="_blank">📦 GitHub</a>
-            <a href="mailto:davidhong12025@gmail.com?subject=Conversational%20Agent">📧 Ask me</a>
-          </div>
+          <div class="links"><a href="https://github.com/davidhong12025-stack" target="_blank">📦 GitHub</a><a href="mailto:davidhong12025@gmail.com?subject=Conversational%20Agent">📧 Ask me</a></div>
         </div>
-
         <div class="glass proj reveal">
-          <div class="tag">Model R&amp;D</div>
-          <h3>Indonesian LLM Fine-tuning Demo</h3>
+          <div class="tag">Model R&amp;D</div><h3>Indonesian LLM Fine-tuning Demo</h3>
           <div class="stack">PyTorch · Hugging Face · LoRA · Streamlit</div>
           <p>Domain-adapted Indonesian LLM with a web demo UI for customer-service style conversations.</p>
           <div class="when">Personal R&amp;D · 2024–2025</div>
-          <div class="links">
-            <a href="https://github.com/davidhong12025-stack?tab=repositories&q=llm" target="_blank">📦 GitHub</a>
-            <a href="mailto:davidhong12025@gmail.com?subject=LLM%20Fine-tuning">📧 Ask me</a>
-          </div>
+          <div class="links"><a href="https://github.com/davidhong12025-stack" target="_blank">📦 GitHub</a><a href="mailto:davidhong12025@gmail.com?subject=LLM%20Fine-tuning">📧 Ask me</a></div>
         </div>
-
         <div class="glass proj reveal">
-          <div class="tag">Open Source</div>
-          <h3>Orbit Backend (Issue Tracking API)</h3>
+          <div class="tag">Open Source</div><h3>Orbit Backend (Issue Tracking API)</h3>
           <div class="stack">TypeScript · Node.js · REST API</div>
           <p>Issue tracking backend API inspired by Jira, working with orbit-frontend. Supports project/issue management for onboarding workflows.</p>
           <div class="when">Built during Kulu tenure (2025)</div>
-          <div class="links">
-            <a href="https://github.com/davidhong12025-stack/orbit-backend" target="_blank">📦 orbit-backend</a>
-            <a href="https://github.com/davidhong12025-stack/orbit-frontend" target="_blank">📦 orbit-frontend</a>
-          </div>
+          <div class="links"><a href="https://github.com/davidhong12025-stack/orbit-backend" target="_blank">📦 orbit-backend</a><a href="https://github.com/davidhong12025-stack/orbit-frontend" target="_blank">📦 orbit-frontend</a></div>
         </div>
       </div>
     </section>
 
-    <!-- SKILLS -->
     <section id="skills">
       <div class="sec-label reveal"><span class="num">04</span> Capabilities <span class="line"></span></div>
       <h2 class="sec-title reveal">Tools &amp; <span class="grad">technologies</span></h2>
-
       <div class="skills-grid">
         <div class="glass skill-card reveal">
           <h4>Programming</h4>
@@ -531,7 +246,6 @@
           <div class="skill-row"><div class="top"><span>TypeScript</span><span>85%</span></div><div class="bar"><span data-w="85"></span></div></div>
           <div class="skill-row"><div class="top"><span>SQL</span><span>80%</span></div><div class="bar"><span data-w="80"></span></div></div>
         </div>
-
         <div class="glass skill-card reveal">
           <h4>AI &amp; NLP</h4>
           <div class="skill-row"><div class="top"><span>LLM API Integration</span><span>92%</span></div><div class="bar"><span data-w="92"></span></div></div>
@@ -539,10 +253,79 @@
           <div class="skill-row"><div class="top"><span>AI Agents</span><span>90%</span></div><div class="bar"><span data-w="90"></span></div></div>
           <div class="skill-row"><div class="top"><span>Indonesian NLP</span><span>94%</span></div><div class="bar"><span data-w="94"></span></div></div>
         </div>
-
         <div class="glass skill-card reveal">
           <h4>Frameworks &amp; Tools</h4>
           <div class="skill-row"><div class="top"><span>PyTorch</span><span>82%</span></div><div class="bar"><span data-w="82"></span></div></div>
           <div class="skill-row"><div class="top"><span>Hugging Face</span><span>88%</span></div><div class="bar"><span data-w="88"></span></div></div>
           <div class="skill-row"><div class="top"><span>LangChain</span><span>90%</span></div><div class="bar"><span data-w="90"></span></div></div>
-          <div class="skill-row"><div class="top"><span>Docker / Git</span><span>85%</span></div><div class="bar"><span
+          <div class="skill-row"><div class="top"><span>Docker / Git</span><span>85%</span></div><div class="bar"><span data-w="85"></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="badges">
+      <div class="sec-label reveal"><span class="num">05</span> Achievements <span class="line"></span></div>
+      <h2 class="sec-title reveal">Open-source <span class="grad">footprint</span></h2>
+      <div class="glass exp-card reveal">
+        <p style="color:#cbd5e1;margin-bottom:8px;">Active contributor on GitHub (<a href="https://github.com/davidhong12025-stack" target="_blank" style="color:var(--accent2);">davidhong12025-stack</a>) with multiple community badges earned through open-source collaboration and PR workflows.</p>
+        <div class="badges">
+          <a class="badge" href="https://github.com/davidhong12025-stack" target="_blank">🐱 Starstruck</a>
+          <a class="badge" href="https://github.com/davidhong12025-stack" target="_blank">🦈 Pull Shark</a>
+          <a class="badge" href="https://github.com/davidhong12025-stack" target="_blank">⚡ YOLO</a>
+          <a class="badge" href="https://github.com/davidhong12025-stack" target="_blank">🤠 Quickdraw</a>
+          <a class="badge" href="https://github.com/davidhong12025-stack" target="_blank">🧠 Galaxy Brain</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="sec-label reveal"><span class="num">06</span> Education <span class="line"></span></div>
+      <h2 class="sec-title reveal">Academic <span class="grad">foundation</span></h2>
+      <div class="glass edu reveal">
+        <h3>Bachelor of Computer Science — Binus University</h3>
+        <div class="date">Graduated: September 2023</div>
+        <ul>
+          <li>Relevant coursework: Machine Learning, Natural Language Processing, Data Structures &amp; Algorithms, Database Systems</li>
+          <li>Final year project: Indonesian-language chatbot prototype using NLP techniques</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    © 2026 Ardiansyah Putra · <a href="mailto:davidhong12025@gmail.com">davidhong12025@gmail.com</a> · <a href="https://github.com/davidhong12025-stack" target="_blank">GitHub</a>
+  </footer>
+
+  <button id="toTop" aria-label="Back to top">↑</button>
+
+  <script>
+    /* Typing */
+    const roles = ["AI Engineer", "Conversational AI & NLP", "Indonesian NLP Specialist", "AI Agent Developer"];
+    const typed = document.getElementById("typed");
+    let ri = 0, ci = 0, del = false;
+    (function loop() {
+      const cur = roles[ri];
+      if (!del) { ci++; typed.textContent = cur.slice(0, ci); if (ci === cur.length) { del = true; setTimeout(loop, 1400); return; } }
+      else { ci--; typed.textContent = cur.slice(0, ci); if (ci === 0) { del = false; ri = (ri + 1) % roles.length; } }
+      setTimeout(loop, del ? 40 : 80);
+    })();
+
+    /* Progress */
+    const prog = document.getElementById("progress");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
+      document.getElementById("toTop").classList.toggle("show", window.scrollY > 400);
+    });
+
+    /* Reveal + bars + badges + counters */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("visible");
+        e.target.querySelectorAll(".bar > span").forEach((b, i) => setTimeout(() => b.style.width = b.dataset.w + "%", 100 * i));
+        e.target.querySelectorAll(".badge").forEach((b, i) => setTimeout(() => b.classList.add("show"), 120 * i));
+        e.target.querySelectorAll(".num[data-count]").forEach(el => {
+          if (el.dataset.done) return; el.dataset.done = "1";
+          const t = +el.dataset.count; let c = 0; const s = Math.max(1, Math.round(t / 30));
+          const timer = setInterval(() => { c += s; if (c >= t) { c = t; clearInterval(timer); } el
