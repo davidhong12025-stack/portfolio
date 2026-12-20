@@ -92,19 +92,15 @@
   .exp-card li { color: #cbd5e1; margin-bottom: 6px; font-size: 0.94rem; }
   .exp-card .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
 
-  /* 프로젝트 카드 전체 클릭 연결 */
   .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
   a.proj-link { display: flex; text-decoration: none; color: inherit; }
-  .proj { padding: 26px; display: flex; flex-direction: column; width: 100%; position: relative; }
+  .proj { padding: 26px; display: flex; flex-direction: column; width: 100%; }
   .proj .tag { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent3); margin-bottom: 8px; font-weight: 600; }
   .proj h3 { font-size: 1.15rem; margin-bottom: 8px; }
   .proj .stack { font-size: 0.8rem; color: var(--accent2); margin-bottom: 10px; }
   .proj p { color: var(--muted); font-size: 0.92rem; flex: 1; }
   .proj .when { font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
-  .proj .open-hint {
-    margin-top: 16px; font-size: 0.78rem; color: var(--accent2);
-    opacity: 0.7; transition: 0.25s;
-  }
+  .proj .open-hint { margin-top: 16px; font-size: 0.78rem; color: var(--accent2); opacity: 0.75; transition: 0.25s; }
   a.proj-link:hover .proj .open-hint { opacity: 1; transform: translateX(4px); }
 
   .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
@@ -156,7 +152,7 @@
     </div>
     <div class="stats">
       <div class="stat"><div class="num">2</div><div class="lab">AI Roles</div></div>
-      <div class="stat"><div class="num">4</div><div class="lab">Core Projects</div></div>
+      <div class="stat"><div class="num">2</div><div class="lab">Core Projects</div></div>
       <div class="stat"><div class="num">5</div><div class="lab">GitHub Badges</div></div>
       <div class="stat"><div class="num">3</div><div class="lab">Years Experience</div></div>
     </div>
@@ -185,10 +181,6 @@
           <li>Worked on screen-aware AI agent capabilities to enhance interactive onboarding experiences.</li>
           <li>Developed <strong>orbit-backend</strong>, an issue-tracking backend API for Jira integration (TypeScript/Node.js).</li>
         </ul>
-        <div class="links">
-          <a class="pill" href="https://github.com/davidhong12025-stack/orbit-backend" target="_blank">📦 orbit-backend</a>
-          <a class="pill" href="https://github.com/davidhong12025-stack/orbit-frontend" target="_blank">📦 orbit-frontend</a>
-        </div>
       </div>
       <div class="glass exp-card">
         <div class="top"><div><h3>AI Engineer</h3><div class="company">Kata.ai</div></div><div class="date">February 2024 – November 2024 · Indonesia</div></div>
@@ -217,17 +209,6 @@
         </div>
       </a>
 
-      <a class="proj-link" href="https://github.com/davidhong12025-stack?tab=repositories&q=conversational" target="_blank">
-        <div class="glass proj">
-          <div class="tag">Onboarding AI</div>
-          <h3>Indonesian Conversational Agent</h3>
-          <div class="stack">Python · LangChain · Function Calling</div>
-          <p>Multi-turn dialogue agent with tool calling, handling Indonesian and local-language mixed input.</p>
-          <div class="when">Built during Kulu tenure (2025)</div>
-          <div class="open-hint">Open repository ↗</div>
-        </div>
-      </a>
-
       <a class="proj-link" href="https://github.com/davidhong12025-stack?tab=repositories&q=llm" target="_blank">
         <div class="glass proj">
           <div class="tag">Model R&amp;D</div>
@@ -235,17 +216,6 @@
           <div class="stack">PyTorch · Hugging Face · LoRA · Streamlit</div>
           <p>Domain-adapted Indonesian LLM with a web demo UI for customer-service style conversations.</p>
           <div class="when">Personal R&amp;D · 2024–2025</div>
-          <div class="open-hint">Open repository ↗</div>
-        </div>
-      </a>
-
-      <a class="proj-link" href="https://github.com/davidhong12025-stack/orbit-backend" target="_blank">
-        <div class="glass proj">
-          <div class="tag">Open Source</div>
-          <h3>Orbit Backend (Issue Tracking API)</h3>
-          <div class="stack">TypeScript · Node.js · REST API</div>
-          <p>Issue tracking backend API inspired by Jira, working with orbit-frontend. Supports project/issue management for onboarding workflows.</p>
-          <div class="when">Built during Kulu tenure (2025)</div>
           <div class="open-hint">Open repository ↗</div>
         </div>
       </a>
