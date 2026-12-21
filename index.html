@@ -2,596 +2,456 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Ardiansyah Putra — AI Engineer</title>
+<meta name="claude:search" content="Animated dark portfolio website for Ardiansyah Putra, an AI engineer focused on Indonesian NLP, chatbots, RAG and AI agents. Visitors see an intro loader, a particle background that reacts to the mouse, a typing role line, a timeline of experience, project cards, skill bars and GitHub badges. Also known as a developer resume site or personal landing page." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
-  :root {
-    --bg: #02030a;
-    --panel: rgba(255,255,255,0.045);
-    --line: rgba(255,255,255,0.10);
-    --text: #f1f5f9;
-    --muted: #8b97a8;
-    --accent: #7c3aed;
-    --accent2: #06b6d4;
-    --accent3: #f472b6;
-    --green: #34d399;
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+:root {
+  --bg:#070b14; --card:rgba(30,41,59,.55); --card-h:rgba(38,52,73,.78);
+  --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --accent2:#a78bfa; --accent3:#f472b6;
+  --border:rgba(148,163,184,.18); --strong:#fff; --track:rgba(15,23,42,.8);
+  --glow:0 0 28px rgba(56,189,248,.38);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg:#f4f7fc; --card:rgba(255,255,255,.7); --card-h:rgba(255,255,255,.95);
+    --text:#1e293b; --muted:#546275; --accent:#0284c7; --accent2:#7c3aed; --accent3:#db2777;
+    --border:rgba(51,65,85,.16); --strong:#0f172a; --track:rgba(203,213,225,.7);
+    --glow:0 0 28px rgba(2,132,199,.25);
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    overflow-x: hidden;
-  }
-  a { color: inherit; text-decoration: none; }
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;position:relative}
+@media (hover:hover) and (pointer:fine){body.cur,body.cur a,body.cur button{cursor:none}}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
 
-  /* ===== 우주 배경 레이어 ===== */
-  .space-bg {
-    position: fixed; inset: 0; z-index: 0;
-    pointer-events: none; overflow: hidden;
-    background:
-      radial-gradient(ellipse at 20% 15%, rgba(124,58,237,0.22), transparent 55%),
-      radial-gradient(ellipse at 80% 20%, rgba(6,182,212,0.16), transparent 55%),
-      radial-gradient(ellipse at 50% 90%, rgba(244,114,182,0.14), transparent 60%),
-      #02030a;
-  }
+/* loader */
+#loader{position:fixed;inset:0;z-index:2000;background:var(--bg);display:grid;place-items:center;transition:transform 1s cubic-bezier(.77,0,.18,1)}
+#loader.out{transform:translateY(-100%)}
+#loader .box{text-align:center}
+#loader .pct{font:700 clamp(3.5rem,14vw,7rem)/1 "Space Grotesk",sans-serif;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#loader .ln{width:min(260px,70vw);height:2px;background:var(--border);margin:18px auto 12px;overflow:hidden;border-radius:2px}
+#loader .ln i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent3))}
+#loader small{color:var(--muted);letter-spacing:.3em;font-size:.72rem;text-transform:uppercase}
 
-  /* 성운 */
-  .nebula {
-    position: absolute; border-radius: 50%;
-    filter: blur(70px); opacity: 0.45;
-    animation: nebulaDrift 26s ease-in-out infinite alternate;
-  }
-  .nebula.n1 { width: 520px; height: 520px; background: #7c3aed; top: -120px; left: -100px; }
-  .nebula.n2 { width: 460px; height: 460px; background: #06b6d4; bottom: -140px; right: -120px; animation-delay: -8s; }
-  .nebula.n3 { width: 320px; height: 320px; background: #f472b6; top: 40%; left: 45%; opacity: 0.28; animation-delay: -14s; }
-  @keyframes nebulaDrift {
-    0% { transform: translate(0,0) scale(1); }
-    100% { transform: translate(30px,-24px) scale(1.12); }
-  }
+#progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));z-index:100;box-shadow:0 0 12px var(--accent)}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.28;z-index:0;pointer-events:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.o1{width:420px;height:420px;background:var(--accent);top:-120px;left:-100px}
+.o2{width:380px;height:380px;background:var(--accent2);top:35%;right:-120px}
+.o3{width:340px;height:340px;background:var(--accent3);bottom:-120px;left:25%}
+body::before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;background:radial-gradient(circle at 20% 25%,rgba(56,189,248,.12),transparent 42%),radial-gradient(circle at 80% 20%,rgba(167,139,250,.1),transparent 42%);animation:aurora 20s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(3%,-2%) rotate(-3deg) scale(1.06)}}
 
-  /* 별 레이어 */
-  .stars {
-    position: absolute; inset: -10%;
-    background-image:
-      radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
-      radial-gradient(1px 1px at 28% 42%, #cbd5e1, transparent),
-      radial-gradient(1.6px 1.6px at 48% 12%, #fff, transparent),
-      radial-gradient(1px 1px at 66% 34%, #a5b4fc, transparent),
-      radial-gradient(1.4px 1.4px at 82% 22%, #fff, transparent),
-      radial-gradient(1px 1px at 90% 62%, #67e8f9, transparent),
-      radial-gradient(1.5px 1.5px at 16% 72%, #fff, transparent),
-      radial-gradient(1px 1px at 38% 84%, #f9a8d4, transparent),
-      radial-gradient(1.3px 1.3px at 58% 66%, #fff, transparent),
-      radial-gradient(1px 1px at 74% 88%, #cbd5e1, transparent),
-      radial-gradient(1.2px 1.2px at 8% 52%, #fff, transparent),
-      radial-gradient(1px 1px at 94% 44%, #fff, transparent);
-    animation: twinkleLayer 5s ease-in-out infinite alternate;
-  }
-  .stars.s2 {
-    background-image:
-      radial-gradient(1px 1px at 22% 28%, #fff, transparent),
-      radial-gradient(1.4px 1.4px at 54% 48%, #c4b5fd, transparent),
-      radial-gradient(1px 1px at 78% 16%, #fff, transparent),
-      radial-gradient(1.6px 1.6px at 34% 58%, #67e8f9, transparent),
-      radial-gradient(1px 1px at 86% 76%, #fff, transparent),
-      radial-gradient(1.2px 1.2px at 12% 92%, #fff, transparent);
-    animation-duration: 7s; animation-delay: -2s;
-  }
-  @keyframes twinkleLayer {
-    0% { opacity: 0.55; }
-    100% { opacity: 1; }
-  }
+.ring,.dot{position:fixed;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);display:none}
+body.cur .ring,body.cur .dot{display:block}
+.ring{width:36px;height:36px;border:1.5px solid var(--accent);z-index:1999;transition:width .25s,height .25s,background .25s}
+.dot{width:6px;height:6px;background:var(--accent);z-index:2000;box-shadow:0 0 10px var(--accent)}
+.ring.big{width:60px;height:60px;background:rgba(56,189,248,.12)}
 
-  /* 유성 */
-  .meteor {
-    position: absolute; width: 150px; height: 2px;
-    background: linear-gradient(90deg, #fff, rgba(255,255,255,0));
-    border-radius: 999px;
-    transform: rotate(-35deg);
-    opacity: 0;
-    animation: meteorFly 7s linear infinite;
-  }
-  .meteor.m1 { top: 12%; left: 70%; animation-delay: 0s; }
-  .meteor.m2 { top: 32%; left: 85%; animation-delay: 2.4s; }
-  .meteor.m3 { top: 6%; left: 45%; animation-delay: 4.6s; }
-  @keyframes meteorFly {
-    0% { transform: translate(0,0) rotate(-35deg); opacity: 0; }
-    8% { opacity: 1; }
-    26% { transform: translate(-420px, 290px) rotate(-35deg); opacity: 0; }
-    100% { opacity: 0; }
-  }
+.container{max-width:1060px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
 
-  /* 달 */
-  .moon {
-    position: absolute; top: 12%; right: 10%;
-    width: 90px; height: 90px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #f8fafc, #cbd5e1 55%, #94a3b8 100%);
-    box-shadow: 0 0 50px rgba(226,232,240,0.35), inset -12px -10px 24px rgba(15,23,42,0.55);
-    opacity: 0.85;
-    animation: moonFloat 10s ease-in-out infinite alternate;
-  }
-  .moon::before, .moon::after {
-    content: ""; position: absolute; border-radius: 50%;
-    background: rgba(100,116,139,0.4);
-  }
-  .moon::before { width: 18px; height: 18px; top: 24%; left: 26%; }
-  .moon::after { width: 12px; height: 12px; top: 56%; left: 58%; }
-  @keyframes moonFloat {
-    0% { transform: translateY(0); }
-    100% { transform: translateY(-14px); }
-  }
+/* hero */
+header{padding:110px 0 70px;border-bottom:1px solid var(--border)}
+.hello{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.hello i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);letter-spacing:-.03em;line-height:1.05;color:var(--strong)}
+h1 .w{display:inline-block;white-space:nowrap}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(60%) rotateX(-80deg);transform-origin:bottom;background:linear-gradient(90deg,var(--strong),var(--accent),var(--accent2),var(--strong));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gs 6s linear infinite}
+h1.go .ch{animation:chIn .9s cubic-bezier(.2,.9,.2,1) forwards,gs 6s linear infinite;animation-delay:calc(var(--i)*55ms),0s}
+@keyframes chIn{to{opacity:1;transform:none}}
+@keyframes gs{to{background-position:300% 50%}}
+.role{color:var(--accent);font-size:clamp(1.05rem,3vw,1.4rem);margin-top:14px;font-weight:600;min-height:2rem}
+.blink{display:inline-block;width:2px;height:1.2rem;background:var(--accent);margin-left:4px;vertical-align:middle;animation:bl 1s step-end infinite}
+@keyframes bl{50%{opacity:0}}
+.tagline{color:var(--muted);margin-top:18px;max-width:700px;font-size:1.06rem}
+.contact{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px}
+.contact a{color:var(--text);text-decoration:none;font-size:.92rem;background:var(--card);padding:11px 18px;border-radius:999px;border:1px solid var(--border);backdrop-filter:blur(10px);transition:border-color .25s,color .25s,box-shadow .25s;display:inline-block;will-change:transform}
+.contact a:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--glow)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:44px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;backdrop-filter:blur(12px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.stat:hover{transform:translateY(-6px) scale(1.03);border-color:var(--accent);box-shadow:var(--glow)}
+.num{font-size:2.1rem;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.label{font-size:.82rem;color:var(--muted)}
 
-  /* ===== 지구 + 궤도 ===== */
-  .earth-scene {
-    position: absolute;
-    bottom: -280px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 920px; height: 920px;
-    opacity: 0.85;
-  }
-  @media (max-width: 900px) {
-    .earth-scene { width: 700px; height: 700px; bottom: -230px; opacity: 0.55; }
-  }
-  @media (max-width: 600px) {
-    .earth-scene { width: 520px; height: 520px; bottom: -170px; opacity: 0.4; }
-  }
-  .earth-scene svg { width: 100%; height: 100%; display: block; }
+/* marquee */
+.marquee{overflow:hidden;border-bottom:1px solid var(--border);padding:20px 0;position:relative;z-index:2;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:mq 32s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font:700 1.15rem "Space Grotesk",sans-serif;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:44px}
+.track span::after{content:"✦";color:var(--accent2);font-size:.8rem}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-  /* 지구 자전(대륙/구름 이동) */
-  .earth-rotate {
-    transform-origin: 460px 460px;
-    animation: earthSpin 60s linear infinite;
-  }
-  @keyframes earthSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-  .cloud-layer {
-    transform-origin: 460px 460px;
-    animation: cloudSpin 34s linear infinite;
-    opacity: 0.55;
-  }
-  @keyframes cloudSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
+/* sections */
+section{padding:72px 0;border-bottom:1px solid var(--border)}
+h2{font-size:1.15rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:34px;display:flex;align-items:center;gap:12px}
+h2 b{color:var(--accent);font-weight:700}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+.in h2::after,h2.in::after{transform:scaleX(1)}
+.about p{font-size:1.12rem;max-width:820px}
+.about p span{opacity:.15;transition:opacity .5s}
+.about p span.on{opacity:1}
 
-  /* 궤도 링 회전 */
-  .orbit-spin {
-    transform-origin: 460px 460px;
-    animation: orbitSpin 18s linear infinite;
-  }
-  .orbit-spin.reverse {
-    animation: orbitSpinRev 26s linear infinite;
-  }
-  @keyframes orbitSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-  @keyframes orbitSpinRev {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
-  }
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;padding:26px;border:1px solid var(--border);backdrop-filter:blur(14px);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s;position:relative;overflow:hidden;will-change:transform}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,.14),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 60%,var(--accent),var(--accent2),var(--accent3),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none;animation:spin 4s linear infinite}
+@keyframes spin{to{--a:360deg}}
+.card:hover{background:var(--card-h);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card h3{font-size:1.15rem;margin-bottom:6px;color:var(--strong)}
+.meta{color:var(--accent);font-size:.88rem;margin-bottom:12px;font-weight:500}
+.stack{color:var(--muted);font-size:.85rem;margin-bottom:8px}
+.card ul{padding-left:18px}.card li{margin-bottom:7px;font-size:.95rem}
+.card p{color:var(--muted);font-size:.95rem}
 
-  /* 위성 발광 펄스 */
-  .sat-pulse {
-    animation: satPulse 1.8s ease-in-out infinite;
-    transform-origin: center;
-  }
-  @keyframes satPulse {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
-  }
+/* timeline */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.tl::after{content:"";position:absolute;left:7px;top:6px;width:2px;height:calc((100% - 12px)*var(--p,0));background:linear-gradient(var(--accent),var(--accent2),var(--accent3));box-shadow:0 0 12px var(--accent)}
+.tl .card{margin-bottom:22px}
+.tl .card::marker{content:""}
+.dotp{position:absolute;left:-34px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 0 rgba(56,189,248,.6)}
+.card.in .dotp{animation:pulse2 2.4s infinite}
+@keyframes pulse2{70%{box-shadow:0 0 0 12px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
 
-  /* ===== 네비 ===== */
-  nav {
-    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-    z-index: 100; display: flex; align-items: center; gap: 4px;
-    padding: 8px 14px;
-    background: rgba(8,10,18,0.65);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    backdrop-filter: blur(18px);
-  }
-  nav .brand {
-    font-weight: 800; font-size: 0.82rem; padding: 6px 12px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  nav .brand .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 12px var(--green);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse { 50% { opacity: 0.4; transform: scale(1.4); } }
-  nav a.link {
-    padding: 6px 12px; border-radius: 999px;
-    font-size: 0.76rem; color: var(--muted);
-    transition: 0.25s;
-  }
-  nav a.link:hover { color: #fff; background: rgba(255,255,255,0.08); }
-  @media (max-width: 780px) { nav a.link { display: none; } }
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.sg{background:var(--card);padding:24px;border-radius:18px;border:1px solid var(--border);backdrop-filter:blur(12px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.sg:hover{transform:translateY(-5px);border-color:var(--accent2);box-shadow:0 0 28px rgba(167,139,250,.25)}
+.sg h4{color:var(--accent2);font-size:.95rem;margin-bottom:16px}
+.sr{margin-bottom:13px}
+.sr .top{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:5px}
+.bar{height:7px;background:var(--track);border-radius:999px;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));background-size:200% 100%;transition:width 1.4s cubic-bezier(.2,.8,.2,1);animation:sh 2.5s linear infinite}
+@keyframes sh{to{background-position:200% 0}}
 
-  .wrap {
-    max-width: 1180px; margin: 0 auto; padding: 0 28px;
-    position: relative; z-index: 2;
-  }
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.badge{background:rgba(56,189,248,.1);color:var(--accent);border:1px solid rgba(56,189,248,.35);padding:8px 14px;border-radius:999px;font-size:.84rem;opacity:0;transform:scale(.4) rotate(-10deg) translateY(14px);transition:opacity .5s,transform .7s cubic-bezier(.2,1.6,.4,1),box-shadow .25s}
+.badge.on{opacity:1;transform:none}
+.badge.on:hover{box-shadow:0 0 22px rgba(56,189,248,.55);transform:scale(1.1) rotate(-3deg)}
 
-  /* ===== 히어로 ===== */
-  .hero {
-    min-height: 100vh;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 140px 0 90px;
-    position: relative;
-  }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--muted); margin-bottom: 22px;
-  }
-  .eyebrow .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 12px var(--green);
-    animation: pulse 2s infinite;
-  }
-  h1.hero-title {
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 900;
-    letter-spacing: -0.05em;
-    line-height: 0.98;
-    background: linear-gradient(120deg, #fff 15%, #c4b5fd 40%, #67e8f9 65%, #fff 90%);
-    background-size: 260% 100%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shimmer 7s linear infinite;
-  }
-  @keyframes shimmer {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 260% 50%; }
-  }
-  .role {
-    font-size: clamp(1rem, 2.2vw, 1.35rem);
-    color: var(--accent2);
-    margin-top: 18px;
-    font-weight: 500;
-  }
-  .tagline {
-    color: var(--muted);
-    max-width: 660px;
-    margin-top: 22px;
-    font-size: 1.06rem;
-    line-height: 1.8;
-  }
-  .cta-row {
-    margin-top: 38px;
-    display: flex; flex-wrap: wrap; gap: 12px;
-  }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 24px;
-    border-radius: 999px;
-    font-size: 0.9rem; font-weight: 600;
-    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: #fff;
-    box-shadow: 0 12px 34px rgba(124,58,237,0.45);
-  }
-  .btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 18px 48px rgba(124,58,237,0.6);
-  }
-  .btn-ghost {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    color: var(--text);
-    backdrop-filter: blur(10px);
-  }
-  .btn-ghost:hover {
-    border-color: var(--accent2);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(6,182,212,0.2);
-  }
+/* reveal */
+.rv{opacity:0}
+.rv.in{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.rv.done{opacity:1;animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 
-  /* ===== 통계 ===== */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 16px;
-    margin-top: 60px;
-  }
-  .stat {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 24px;
-    text-align: center;
-    backdrop-filter: blur(14px);
-    transition: transform 0.3s, border-color 0.3s;
-  }
-  .stat:hover {
-    transform: translateY(-6px);
-    border-color: var(--accent2);
-  }
-  .stat .num {
-    font-size: 2.4rem;
-    font-weight: 800;
-    background: linear-gradient(120deg, var(--accent2), var(--accent3));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .stat .lab {
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin-top: 4px;
-  }
+.gh-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.ghbtn{font:600 .9rem Inter,sans-serif;color:#07101c;background:linear-gradient(90deg,var(--accent),var(--accent2));border:1px solid transparent;padding:11px 20px;border-radius:999px;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.ghbtn:hover{transform:translateY(-3px);box-shadow:var(--glow)}
+.ghbtn.alt{background:var(--card);color:var(--text);border-color:var(--border)}
+.ghbtn.alt:hover{border-color:var(--accent);color:var(--accent)}
+footer a{color:var(--accent);text-decoration:none}
+a.card{display:block;color:inherit;text-decoration:none}
+.gol{display:inline-block;margin-top:14px;font-size:.85rem;font-weight:600;color:var(--accent);transition:transform .25s}
+a.card:hover .gol{transform:translateX(6px)}
+/* dock */
+#dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(120px);z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(16px);transition:transform .7s cubic-bezier(.2,.9,.2,1);max-width:calc(100vw - 20px);overflow-x:auto}
+#dock.show{transform:translateX(-50%)}
+#dock a{color:var(--muted);text-decoration:none;font-size:.82rem;padding:8px 14px;border-radius:999px;transition:all .25s;white-space:nowrap}
+#dock a:hover{color:var(--text)}
+#dock a.act{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#07101c;font-weight:600}
+footer{padding:48px 0 110px;text-align:center;color:var(--muted);font-size:.85rem}
 
-  /* ===== 섹션 ===== */
-  section { padding: 100px 0; position: relative; z-index: 2; }
-  .sec-label {
-    display: flex; align-items: center; gap: 12px;
-    font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--muted); margin-bottom: 22px;
-  }
-  .sec-label .num { color: var(--accent2); font-weight: 700; }
-  .sec-label .line {
-    flex: 1; height: 1px;
-    background: linear-gradient(90deg, var(--line), transparent);
-  }
-  h2.sec-title {
-    font-size: clamp(1.9rem, 4.5vw, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    margin-bottom: 42px;
-    line-height: 1.12;
-  }
-  h2.sec-title .grad {
-    background: linear-gradient(120deg, var(--accent2), var(--accent3));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .glass {
-    background: rgba(10,14,26,0.55);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    backdrop-filter: blur(14px);
-    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s, background 0.35s;
-  }
-  .glass:hover {
-    border-color: rgba(124,58,237,0.5);
-    background: rgba(16,22,40,0.7);
-    transform: translateY(-5px);
-  }
-
-  .about-text {
-    font-size: 1.08rem;
-    color: #cbd5e1;
-    max-width: 840px;
-    line-height: 1.9;
-  }
-  .about-links {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px;
-  }
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 16px; border-radius: 999px;
-    background: rgba(10,14,26,0.6); border: 1px solid var(--line);
-    font-size: 0.84rem; transition: 0.25s;
-  }
-  .pill:hover {
-    border-color: var(--accent2);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(6,182,212,0.18);
-  }
-
-  .timeline { display: grid; gap: 22px; }
-  .exp-card { padding: 30px; }
-  .exp-card .top {
-    display: flex; justify-content: space-between; flex-wrap: wrap;
-    gap: 8px; margin-bottom: 14px;
-  }
-  .exp-card h3 { font-size: 1.25rem; font-weight: 700; }
-  .exp-card .company { color: var(--accent2); font-weight: 600; }
-  .exp-card .date { font-size: 0.82rem; color: var(--muted); }
-  .exp-card ul { padding-left: 20px; margin-top: 10px; }
-  .exp-card li { color: #cbd5e1; margin-bottom: 7px; font-size: 0.95rem; }
-
-  .projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 22px;
-  }
-  a.proj-link { display: flex; text-decoration: none; color: inherit; }
-  .proj { padding: 28px; display: flex; flex-direction: column; width: 100%; position: relative; }
-  .proj .tag {
-    font-size: 0.70rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--accent3); margin-bottom: 10px; font-weight: 700;
-  }
-  .proj h3 { font-size: 1.18rem; margin-bottom: 8px; font-weight: 700; }
-  .proj .stack { font-size: 0.80rem; color: var(--accent2); margin-bottom: 12px; font-weight: 500; }
-  .proj p { color: var(--muted); font-size: 0.93rem; flex: 1; }
-  .proj .when { font-size: 0.76rem; color: var(--muted); margin-top: 14px; opacity: 0.8; }
-  .proj .open-hint { margin-top: 18px; font-size: 0.80rem; color: var(--accent2); opacity: 0.75; transition: 0.25s; font-weight: 500; }
-  a.proj-link:hover .proj .open-hint { opacity: 1; transform: translateX(5px); }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 22px;
-  }
-  .skill-card { padding: 26px; }
-  .skill-card h4 {
-    font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--accent2); margin-bottom: 18px;
-  }
-  .skill-row { margin-bottom: 14px; }
-  .skill-row .top { display: flex; justify-content: space-between; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; }
-  .bar { height: 7px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
-  .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 999px; animation: fillBar 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
-  @keyframes fillBar { from { width: 0; } }
-  .w95 { width: 95%; } .w92 { width: 92%; } .w90 { width: 90%; } .w88 { width: 88%; } .w85 { width: 85%; } .w82 { width: 82%; } .w80 { width: 80%; } .w94 { width: 94%; }
-
-  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(10,14,26,0.6); border: 1px solid var(--line); font-size: 0.84rem; transition: 0.25s; }
-  .badge:hover { border-color: var(--accent3); box-shadow: 0 0 24px rgba(244,114,182,0.3); transform: translateY(-2px); }
-
-  .edu { padding: 30px; }
-  .edu h3 { font-size: 1.18rem; font-weight: 700; }
-  .edu .date { color: var(--accent2); font-size: 0.86rem; margin: 8px 0 12px; }
-  .edu ul { padding-left: 20px; }
-  .edu li { color: #cbd5e1; margin-bottom: 7px; font-size: 0.94rem; }
-
-  footer { padding: 56px 0; text-align: center; color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--line); position: relative; z-index: 2; }
-  footer a { color: var(--accent2); }
-  footer a:hover { text-decoration: underline; }
-
-  @media (max-width: 640px) { section { padding: 76px 0; } .wrap { padding: 0 20px; } h1.hero-title { font-size: 2.6rem; } }
+@media (max-width:600px){header{padding:80px 0 50px}section{padding:56px 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1}h1 .ch{opacity:1;transform:none}.about p span{opacity:1}.badge{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="loader"><div class="box"><div class="pct" id="pct">0</div><div class="ln"><i id="lnf"></i></div><small>Loading portfolio</small></div></div>
+<div id="progress"></div>
+<canvas id="particles"></canvas>
+<div class="orb o1" data-s="30"></div><div class="orb o2" data-s="-45"></div><div class="orb o3" data-s="60"></div>
+<div class="ring" id="ring"></div><div class="dot" id="dot"></div>
 
-<!-- ===== 우주 배경 ===== -->
-<div class="space-bg" aria-hidden="true">
-  <div class="nebula n1"></div>
-  <div class="nebula n2"></div>
-  <div class="nebula n3"></div>
-
-  <div class="stars"></div>
-  <div class="stars s2"></div>
-
-  <div class="meteor m1"></div>
-  <div class="meteor m2"></div>
-  <div class="meteor m3"></div>
-
-  <div class="moon"></div>
-
-  <!-- 지구 + 궤도 -->
-  <div class="earth-scene">
-    <svg viewBox="0 0 920 920" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="earthGrad" cx="38%" cy="34%" r="72%">
-          <stop offset="0%" stop-color="#38bdf8"/>
-          <stop offset="42%" stop-color="#1d4ed8"/>
-          <stop offset="78%" stop-color="#0b2a6b"/>
-          <stop offset="100%" stop-color="#040b1f"/>
-        </radialGradient>
-        <radialGradient id="atmoGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="62%" stop-color="rgba(56,189,248,0.0)"/>
-          <stop offset="82%" stop-color="rgba(56,189,248,0.22)"/>
-          <stop offset="100%" stop-color="rgba(56,189,248,0.0)"/>
-        </radialGradient>
-        <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="14" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-
-      <!-- 대기권 글로우 -->
-      <circle cx="460" cy="460" r="420" fill="url(#atmoGlow)"/>
-      <circle cx="460" cy="460" r="300" fill="url(#atmoGlow)" opacity="0.8"/>
-
-      <!-- 지구 본체 -->
-      <circle cx="460" cy="460" r="270" fill="url(#earthGrad)" stroke="rgba(103,232,249,0.35)" stroke-width="2"/>
-
-      <!-- 대륙(자전 레이어) -->
-      <g class="earth-rotate" clip-path="circle(268px at 460px 460px)">
-        <path d="M330 300 C380 270 450 280 480 320 C520 300 570 320 590 360 C560 400 500 400 470 430 C430 450 380 430 350 400 C320 370 300 330 330 300 Z"
-              fill="rgba(52,211,153,0.55)"/>
-        <path d="M520 470 C570 450 630 470 650 520 C670 560 640 610 590 620 C540 630 500 590 490 540 C480 500 490 480 520 470 Z"
-              fill="rgba(52,211,153,0.45)"/>
-        <path d="M360 560 C400 540 450 550 470 590 C480 620 450 660 410 660 C370 660 340 620 340 590 C340 570 345 565 360 560 Z"
-              fill="rgba(52,211,153,0.4)"/>
-        <path d="M280 430 C310 420 340 435 345 465 C350 490 325 510 300 500 C275 490 260 465 265 445 Z"
-              fill="rgba(52,211,153,0.35)"/>
-      </g>
-
-      <!-- 구름 레이어 -->
-      <g class="cloud-layer" clip-path="circle(268px at 460px 460px)">
-        <ellipse cx="360" cy="360" rx="80" ry="22" fill="rgba(255,255,255,0.5)"/>
-        <ellipse cx="560" cy="420" rx="95" ry="20" fill="rgba(255,255,255,0.4)"/>
-        <ellipse cx="440" cy="560" rx="110" ry="24" fill="rgba(255,255,255,0.45)"/>
-        <ellipse cx="600" cy="560" rx="70" ry="18" fill="rgba(255,255,255,0.35)"/>
-      </g>
-
-      <!-- 하이라이트 -->
-      <ellipse cx="380" cy="350" rx="120" ry="70" fill="rgba(255,255,255,0.10)" transform="rotate(-25 380 350)"/>
-
-      <!-- 궤도 1 -->
-      <g class="orbit-spin">
-        <ellipse cx="460" cy="460" rx="360" ry="140" fill="none" stroke="rgba(103,232,249,0.35)" stroke-width="1.2" transform="rotate(-18 460 460)"/>
-        <circle class="sat-pulse" cx="790" cy="420" r="5" fill="#67e8f9" filter="url(#softGlow)"/>
-      </g>
-
-      <!-- 궤도 2 -->
-      <g class="orbit-spin reverse">
-        <ellipse cx="460" cy="460" rx="390" ry="170" fill="none" stroke="rgba(244,114,182,0.28)" stroke-width="1" transform="rotate(24 460 460)"/>
-        <circle class="sat-pulse" cx="140" cy="520" r="4" fill="#f472b6" filter="url(#softGlow)"/>
-      </g>
-
-      <!-- 궤도 3 -->
-      <g class="orbit-spin">
-        <ellipse cx="460" cy="460" rx="420" ry="120" fill="none" stroke="rgba(167,139,250,0.25)" stroke-width="1" transform="rotate(-48 460 460)"/>
-        <circle class="sat-pulse" cx="700" cy="700" r="3.5" fill="#a78bfa" filter="url(#softGlow)"/>
-      </g>
-    </svg>
+<div class="container">
+<header id="home">
+  <div class="hello"><i></i>Open to opportunities</div>
+  <h1 id="name" aria-label="Ardiansyah Putra">Ardiansyah Putra</h1>
+  <div class="role"><span id="typed"></span><span class="blink"></span></div>
+  <p class="tagline">Building conversational AI and NLP solutions for Indonesian-language applications — from chatbot engines to enterprise onboarding agents and RAG systems.</p>
+  <div class="contact">
+    <a href="mailto:davidhong12025@gmail.com" data-m>📧 davidhong12025@gmail.com</a>
+    <a href="tel:+6285659250324" data-m>📱 +62 856 592 50324</a>
+    <a href="https://github.com/davidhong12025-stack" target="_blank" rel="noopener noreferrer" data-m>🐙 github.com/davidhong12025-stack</a>
   </div>
+  <div class="stats">
+    <div class="stat rv" style="--d:.05s"><div class="num" data-count="2">0</div><div class="label">AI Roles</div></div>
+    <div class="stat rv" style="--d:.15s"><div class="num" data-count="4">0</div><div class="label">Core Projects</div></div>
+    <div class="stat rv" style="--d:.25s"><div class="num" data-count="5">0</div><div class="label">GitHub Badges</div></div>
+    <div class="stat rv" style="--d:.35s"><div class="num" data-count="3">0</div><div class="label">Years Experience</div></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="about" class="about">
+  <h2><b>01</b> About</h2>
+  <p id="aboutText">AI Engineer with hands-on experience building conversational AI and NLP solutions for Indonesian-language applications. Skilled in developing chatbot engines, designing dialogue flows, and deploying AI agents for enterprise onboarding. Experienced in delivering practical AI solutions across startup environments, with active open-source contributions on GitHub.</p>
+</section>
+
+<section id="experience">
+  <h2><b>02</b> Experience</h2>
+  <div class="tl" id="tl">
+    <div class="card rv"><span class="dotp"></span>
+      <h3>🚀 AI Engineer — Kulu</h3>
+      <div class="meta">January 2025 – October 2026 · Indonesia</div>
+      <ul>
+        <li>Built enterprise onboarding conversational processes using AI voice and chat agents.</li>
+        <li>Designed and implemented dialogue flows to automate user onboarding for SaaS clients.</li>
+        <li>Worked on screen-aware AI agent capabilities to enhance interactive onboarding experiences.</li>
+        <li>Developed <strong>orbit-backend</strong>, an issue-tracking backend API for Jira integration (TypeScript/Node.js), used internally for onboarding workflow automation.</li>
+      </ul>
+    </div>
+    <div class="card rv"><span class="dotp"></span>
+      <h3>💬 AI Engineer — Kata.ai</h3>
+      <div class="meta">February 2024 – November 2024 · Indonesia</div>
+      <ul>
+        <li>Developed an Indonesian-language chatbot engine, improving natural language understanding for local conversational contexts.</li>
+        <li>Built and optimized NLP pipelines to support intent recognition and response generation in Bahasa Indonesia.</li>
+        <li>Collaborated with product and engineering teams to integrate the chatbot engine into client-facing platforms.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2><b>03</b> Projects</h2>
+  <div class="grid">
+    <a class="card rv" href="https://github.com/davidhong12025-stack?tab=repositories" target="_blank" rel="noopener noreferrer" style="--d:.05s"><h3>📚 Indonesian RAG Document Q&amp;A</h3><div class="stack">Python · LangChain · ChromaDB · FastAPI</div><div class="meta">Built during Kata.ai tenure (2024) · Enterprise NLP prototype</div><p>Retrieval-augmented question answering over Indonesian-language documents with citation-backed responses.</p><span class="gol">View on GitHub ↗</span></a>
+    <a class="card rv" href="https://github.com/davidhong12025-stack?tab=repositories" target="_blank" rel="noopener noreferrer" style="--d:.15s"><h3>🤖 Indonesian Conversational Agent</h3><div class="stack">Python · LangChain · Function Calling</div><div class="meta">Built during Kulu tenure (2025) · Onboarding dialogue system</div><p>Multi-turn dialogue agent with tool calling, handling Indonesian and local-language mixed input.</p><span class="gol">View on GitHub ↗</span></a>
+    <a class="card rv" href="https://github.com/davidhong12025-stack?tab=repositories" target="_blank" rel="noopener noreferrer" style="--d:.25s"><h3>🧠 Indonesian LLM Fine-tuning Demo</h3><div class="stack">PyTorch · Hugging Face · LoRA · Streamlit</div><div class="meta">Personal R&amp;D · 2024–2025</div><p>Domain-adapted Indonesian LLM with a web demo UI for customer-service style conversations.</p><span class="gol">View on GitHub ↗</span></a>
+    <a class="card rv" href="https://github.com/davidhong12025-stack?tab=repositories" target="_blank" rel="noopener noreferrer" style="--d:.35s"><h3>📋 Orbit Backend (Issue Tracking API)</h3><div class="stack">TypeScript · Node.js · REST API</div><div class="meta">Built during Kulu tenure (2025) · Open-source</div><p>Issue tracking backend API inspired by Jira, working with orbit-frontend. Supports project/issue management for onboarding workflows.</p><span class="gol">View on GitHub ↗</span></a>
+  </div>
+</section>
+
+<section id="skills">
+  <h2><b>04</b> Skills</h2>
+  <div class="skills">
+    <div class="sg rv" style="--d:.05s"><h4>💻 Programming</h4>
+      <div class="sr"><div class="top"><span>Python</span><em data-p>95</em></div><div class="bar"><span data-w="95"></span></div></div>
+      <div class="sr"><div class="top"><span>TypeScript</span><em data-p>85</em></div><div class="bar"><span data-w="85"></span></div></div>
+      <div class="sr"><div class="top"><span>SQL</span><em data-p>80</em></div><div class="bar"><span data-w="80"></span></div></div></div>
+    <div class="sg rv" style="--d:.15s"><h4>🧠 AI &amp; NLP</h4>
+      <div class="sr"><div class="top"><span>LLM API Integration</span><em data-p>92</em></div><div class="bar"><span data-w="92"></span></div></div>
+      <div class="sr"><div class="top"><span>RAG</span><em data-p>88</em></div><div class="bar"><span data-w="88"></span></div></div>
+      <div class="sr"><div class="top"><span>AI Agents</span><em data-p>90</em></div><div class="bar"><span data-w="90"></span></div></div>
+      <div class="sr"><div class="top"><span>Indonesian NLP</span><em data-p>94</em></div><div class="bar"><span data-w="94"></span></div></div></div>
+    <div class="sg rv" style="--d:.25s"><h4>🔧 Frameworks &amp; Tools</h4>
+      <div class="sr"><div class="top"><span>PyTorch</span><em data-p>82</em></div><div class="bar"><span data-w="82"></span></div></div>
+      <div class="sr"><div class="top"><span>Hugging Face</span><em data-p>88</em></div><div class="bar"><span data-w="88"></span></div></div>
+      <div class="sr"><div class="top"><span>LangChain</span><em data-p>90</em></div><div class="bar"><span data-w="90"></span></div></div>
+      <div class="sr"><div class="top"><span>Docker / Git</span><em data-p>85</em></div><div class="bar"><span data-w="85"></span></div></div></div>
+  </div>
+</section>
+
+<section id="github">
+  <h2><b>05</b> GitHub &amp; Open Source</h2>
+  <div class="card rv">
+    <p>Active contributor on GitHub (<a href="https://github.com/davidhong12025-stack" target="_blank" rel="noopener" style="color:var(--accent)">davidhong12025-stack</a>) with multiple community badges earned through open-source collaboration and PR workflows.</p>
+    <div class="gh-actions"><a class="ghbtn" href="https://github.com/davidhong12025-stack" target="_blank" rel="noopener noreferrer">Open GitHub profile ↗</a><a class="ghbtn alt" href="https://github.com/davidhong12025-stack?tab=repositories" target="_blank" rel="noopener noreferrer">Repositories ↗</a><button class="ghbtn alt" id="copyGh" type="button">Copy link</button></div>
+    <div class="badges">
+      <span class="badge">🐱 Starstruck</span><span class="badge">🦈 Pull Shark</span><span class="badge">⚡ YOLO</span><span class="badge">🤠 Quickdraw</span><span class="badge">🧠 Galaxy Brain</span>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <h2><b>06</b> Education</h2>
+  <div class="card rv">
+    <h3>Bachelor of Computer Science — Binus University</h3>
+    <div class="meta">Graduated: September 2023</div>
+    <ul>
+      <li>Relevant coursework: Machine Learning, Natural Language Processing, Data Structures &amp; Algorithms, Database Systems</li>
+      <li>Final year project: Indonesian-language chatbot prototype using NLP techniques</li>
+    </ul>
+  </div>
+</section>
+
+<footer>© 2026 Ardiansyah Putra · <a href="https://github.com/davidhong12025-stack" target="_blank" rel="noopener noreferrer">github.com/davidhong12025-stack</a> · Built with ❤️ for Indonesian AI</footer>
 </div>
 
-<nav>
-  <div class="brand"><span class="dot"></span> Ardiansyah</div>
-  <a class="link" href="#about">About</a>
-  <a class="link" href="#experience">Experience</a>
-  <a class="link" href="#projects">Projects</a>
-  <a class="link" href="#skills">Skills</a>
-  <a class="link" href="#badges">Achievements</a>
-  <a class="link" href="#education">Education</a>
+<nav id="dock">
+  <a href="#home" class="act">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#github">GitHub</a><a href="#education">Education</a>
 </nav>
 
-<div class="wrap">
-  <header class="hero">
-    <div class="eyebrow"><span class="dot"></span> Available for AI / NLP roles</div>
-    <h1 class="hero-title">Ardiansyah<br/>Putra</h1>
-    <div class="role">AI Engineer · Conversational AI &amp; NLP · Indonesian NLP Specialist</div>
-    <p class="tagline">
-      Building conversational AI and NLP solutions for Indonesian-language applications —
-      from chatbot engines to enterprise onboarding agents and RAG systems.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="mailto:davidhong12025@gmail.com">📧 Email Me</a>
-      <a class="btn btn-ghost" href="https://github.com/davidhong12025-stack" target="_blank">🐙 GitHub Profile</a>
-      <a class="btn btn-ghost" href="tel:+6285659250324">📱 +62 856 592 50324</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="num">2</div><div class="lab">AI Roles</div></div>
-      <div class="stat"><div class="num">2</div><div class="lab">Core Projects</div></div>
-      <div class="stat"><div class="num">5</div><div class="lab">GitHub Badges</div></div>
-      <div class="stat"><div class="num">3</div><div class="lab">Years Experience</div></div>
-    </div>
-  </header>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 
-  <section id="about">
-    <div class="sec-label"><span class="num">01</span> About <span class="line"></span></div>
-    <h2 class="sec-title">Turning language into <span class="grad">intelligent systems</span></h2>
-    <p class="about-text">
-      AI Engineer with hands-on experience building conversational AI and NLP solutions
-      for Indonesian-language applications. Skilled in developing chatbot engines,
-      designing dialogue flows, and deploying AI agents for enterprise onboarding.
-      Experienced in delivering practical AI solutions across startup environments,
-      with active open-source contributions on GitHub.
-    </p>
-    <div class="about-links">
-      <a class="pill" href="https://github.com/davidhong12025-stack" target="_blank">🐙 GitHub Profile</a>
-      <a class="pill" href="mailto:davidhong12025@gmail.com">📧 davidhong12025@gmail.com</a>
-      <a class="pill" href="tel:+6285659250324">📱 +62 856 592 50324</a>
-    </div>
-  </section>
+/* split name into letters */
+const nameEl=$("#name"), txt=nameEl.textContent; nameEl.textContent="";
+let k=0;
+txt.split(" ").forEach((word,wi,arr)=>{
+  const w=document.createElement("span"); w.className="w"; w.setAttribute("aria-hidden","true");
+  [...word].forEach(c=>{const s=document.createElement("span");s.className="ch";s.textContent=c;s.style.setProperty("--i",k++);w.appendChild(s)});
+  nameEl.appendChild(w); if(wi<arr.length-1){nameEl.appendChild(document.createTextNode(" ")); k++}
+});
 
-  <section id="experience">
-    <div class="sec-label"><
+/* marquee */
+const tech=["Python","TypeScript","LangChain","PyTorch","Hugging Face","RAG","LLM Agents","FastAPI","ChromaDB","LoRA","Node.js","Docker","Indonesian NLP"];
+const tr=$("#track"); const row=()=>"<span>"+tech.join("</span><span>")+"</span>"; tr.innerHTML=row()+row();
+
+/* about: word-by-word highlight */
+const ab=$("#aboutText"); ab.innerHTML=ab.textContent.split(" ").map(w=>"<span>"+w+"</span>").join(" ");
+const words=$$("#aboutText span");
+function aboutScroll(){
+  const r=ab.getBoundingClientRect(), vh=innerHeight;
+  const p=Math.min(1,Math.max(0,(vh*0.85-r.top)/(vh*0.55)));
+  const n=Math.floor(p*words.length);
+  words.forEach((w,i)=>w.classList.toggle("on",i<n||reduce));
+}
+
+/* loader */
+function startSite(){
+  $("#loader").classList.add("out");
+  setTimeout(()=>{nameEl.classList.add("go");$("#dock").classList.add("show")},500);
+  setTimeout(()=>$("#loader").remove(),1200);
+  typeLoop();
+}
+let pc=0; const pct=$("#pct"), lnf=$("#lnf");
+const lt=setInterval(()=>{
+  pc+=Math.max(1,Math.round((100-pc)*0.08)+ (Math.random()*3|0));
+  if(pc>=100){pc=100;clearInterval(lt);setTimeout(startSite,350)}
+  pct.textContent=pc; lnf.style.width=pc+"%";
+},reduce?1:28);
+
+/* typing */
+const roles=["AI Engineer","Conversational AI & NLP","Indonesian NLP Specialist","AI Agent Developer"];
+const typed=$("#typed"); let ri=0,ci=0,del=false;
+function typeLoop(){
+  const cur=roles[ri];
+  if(!del){ci++;typed.textContent=cur.slice(0,ci);if(ci===cur.length){del=true;return setTimeout(typeLoop,1600)}}
+  else{ci--;typed.textContent=cur.slice(0,ci);if(ci===0){del=false;ri=(ri+1)%roles.length}}
+  setTimeout(typeLoop,del?40:80);
+}
+
+/* reveal + counters + bars + badges */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const t=e.target; io.unobserve(t);
+  t.classList.add("in");
+  t.addEventListener("animationend",()=>{if(t.classList.contains("rv"))t.classList.add("done")},{once:true});
+  $$$(t,".num[data-count]").forEach(el=>{
+    const target=+el.dataset.count;let c=0;
+    const id=setInterval(()=>{c++;el.textContent=c;if(c>=target)clearInterval(id)},reduce?1:260/Math.max(1,target)*2);
+  });
+  $$$(t,".bar>span").forEach((b,i)=>setTimeout(()=>{
+    b.style.width=b.dataset.w+"%";
+    const em=b.closest(".sr").querySelector("[data-p]"),to=+b.dataset.w;let v=0;
+    const id=setInterval(()=>{v+=2;if(v>=to){v=to;clearInterval(id)}em.textContent=v+"%"},14);
+  },150*i));
+  $$$(t,".badge").forEach((b,i)=>setTimeout(()=>b.classList.add("on"),140*i));
+}),{threshold:.15});
+function $$$(root,s){return [...root.querySelectorAll(s)]}
+$$(".rv, h2").forEach(el=>io.observe(el));
+$$(".stat").forEach(el=>io.observe(el));
+
+/* timeline fill */
+const tl=$("#tl");
+function tlScroll(){
+  const r=tl.getBoundingClientRect(), p=Math.min(1,Math.max(0,(innerHeight*0.7-r.top)/r.height));
+  tl.style.setProperty("--p",p);
+}
+
+/* scroll handlers */
+const prog=$("#progress");
+function onScroll(){
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+  aboutScroll();tlScroll();
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* dock active */
+const links=$$("#dock a");
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)links.forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+e.target.id));
+}),{rootMargin:"-45% 0px -50% 0px"});
+$$("header[id],section[id]").forEach(s=>secIO.observe(s));
+
+/* cards: tilt + spotlight */
+if(fine&&!reduce)$$(".card").forEach(c=>{
+  c.addEventListener("mousemove",e=>{
+    const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    c.style.setProperty("--mx",x+"px");c.style.setProperty("--my",y+"px");
+    c.style.transform=`perspective(900px) rotateX(${(y/r.height-.5)*-8}deg) rotateY(${(x/r.width-.5)*8}deg) translateY(-4px)`;
+  });
+  c.addEventListener("mouseleave",()=>c.style.transform="");
+});
+
+/* cursor, magnetic, parallax orbs */
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+const ring=$("#ring"),dot=$("#dot"),orbs=$$(".orb");
+if(fine){
+  document.body.classList.add("cur");
+  addEventListener("mousemove",e=>{
+    mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px";
+    if(!reduce){const nx=mx/innerWidth-.5,ny=my/innerHeight-.5;
+      orbs.forEach(o=>o.style.transform=`translate(${nx*o.dataset.s}px,${ny*o.dataset.s}px)`)}
+  });
+  (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(loop)})();
+  $$("a,.card,.stat,.badge,.sg").forEach(el=>{
+    el.addEventListener("mouseenter",()=>ring.classList.add("big"));
+    el.addEventListener("mouseleave",()=>ring.classList.remove("big"));
+  });
+  if(!reduce)$$("[data-m]").forEach(el=>{
+    el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect();
+      el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+    el.addEventListener("mouseleave",()=>{el.style.transition="transform .5s cubic-bezier(.2,1.6,.4,1)";el.style.transform="";setTimeout(()=>el.style.transition="",500)});
+  });
+}
+
+/* copy GitHub link */
+const cg=$("#copyGh");
+cg.addEventListener("click",async()=>{
+  const url="https://github.com/davidhong12025-stack";let ok=false;
+  try{await navigator.clipboard.writeText(url);ok=true}catch(e){
+    try{const t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();ok=document.execCommand("copy");t.remove()}catch(_){}
+  }
+  cg.textContent=ok?"Copied ✓":url;setTimeout(()=>cg.textContent="Copy link",2200);
+});
+
+/* particles reacting to mouse */
+const cv=$("#particles"),ctx=cv.getContext("2d");let W,H;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
+const N=innerWidth<700?38:80,P=[];
+for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:Math.random()*1.8+.6,h:Math.random()>.5?200:265});
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  P.forEach(p=>{
+    const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);
+    if(fine&&d<140&&d>0){p.vx+=dx/d*.06;p.vy+=dy/d*.06}
+    p.vx*=.995;p.vy*=.995;
+    const sp=Math.hypot(p.vx,p.vy);if(sp<.15){p.vx*=1.02;p.vy*=1.02}if(sp>1.6){p.vx*=.95;p.vy*=.95}
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle=`hsla(${p.h},90%,70%,.6)`;ctx.shadowBlur=12;ctx.shadowColor=`hsla(${p.h},90%,70%,.8)`;ctx.fill();
+  });
+  ctx.shadowBlur=0;
+  for(let i=0;i<P.length;i++){
+    for(let j=i+1;j<P.length;j++){
+      const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);
+      if(d<130){ctx.beginPath();ctx.moveTo(P[i].x,P[i].y);ctx.lineTo(P[j].x,P[j].y);ctx.strokeStyle=`rgba(56,189,248,${(1-d/130)*.2})`;ctx.lineWidth=.7;ctx.stroke()}
+    }
+    if(fine){const d=Math.hypot(P[i].x-mx,P[i].y-my);
+      if(d<170){ctx.beginPath();ctx.moveTo(P[i].x,P[i].y);ctx.lineTo(mx,my);ctx.strokeStyle=`rgba(244,114,182,${(1-d/170)*.35})`;ctx.lineWidth=.8;ctx.stroke()}}
+  }
+  requestAnimationFrame(draw);
+}
+if(!reduce)draw();
+})();
+</script>
+</body>
+</html>
